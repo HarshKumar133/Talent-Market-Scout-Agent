@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Talent Scout — Talent Market Scout</title>
+    <meta name="theme-color" content="#1544ec" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#top"><span class="logo"></span>Talent Scout</a>
+        <div class="links">
+          <a href="#console">Console</a><a href="#capabilities">Capabilities</a
+          ><a href="#signal">Market Signal</a
+          ><a href="#console" data-tab="Runs">Samples</a>
+        </div>
+        <button id="mode" aria-expanded="false"></button>
+        <div id="menu" hidden>
+          <button data-mode="demo">Offline Demo</button
+          ><button data-mode="live">Live API</button>
+        </div>
+      </nav>
+      <div id="intro">
+        <h1>Evidence-backed hiring briefs,<br /><em>calm by design.</em></h1>
+        <p>
+          A human-in-the-loop LangGraph agent for real-time job demand, pay and
+          skills.
+        </p>
+        <div class="actions">
+          <a class="pill" id="focus" href="#console"
+            >Run a Scout Brief <i data-icon="ArrowRight"></i
+          ></a>
+          <button class="pill glass" id="demo">
+            <i data-icon="CirclePlay"></i>Load Ambiguous Demo
+          </button>
+        </div>
+      </div>
+      <div id="console">
+        <div class="workspace">
+          <div class="bar">
+            <strong><i data-icon="Workflow"></i>Scout Console</strong>
+            <form id="run">
+              <label class="query"
+                ><i data-icon="Search"></i
+                ><input
+                  aria-label="Role and location"
+                  maxlength="500"
+                  required
+                  id="query"
+                  value="Data Analyst, Bangalore"
+                  placeholder="Role, location"
+                /><kbd>⌘ ↵</kbd></label
+              >
+              <button class="btn" value="demo">
+                <i data-icon="FlaskConical"></i>Test run
+              </button>
+              <button class="btn primary" value="live">
+                <i data-icon="Play"></i>Run live
+              </button>
+            </form>
+          </div>
+          <div id="notice" role="status" hidden></div>
+          <div class="main">
+            <aside></aside>
+            <main></main>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="wrap partners" aria-label="Recruitment platforms">
+      <span>Adzuna</span><span>indeed</span><span>greenhouse</span
+      ><span>◢ Lever</span><span>Ashby</span><span>workday</span>
+    </section>
+    <section class="wrap" id="capabilities">
+      <div class="eyebrow">01 &nbsp; / &nbsp; Capabilities</div>
+      <h2>Inside the <em>Scout.</em></h2>
+      <div class="bento">
+        <article id="clarity">
+          <i data-icon="MessagesSquare"></i>
+          <h3>Human-in-the-loop clarity</h3>
+          <p>
+            Resolve ambiguity, approve a plan and keep your currency preferences
+            across runs.
+          </p>
+          <div class="widget">
+            <div class="switch">
+              <button data-route="0">Clear</button
+              ><button data-route="1">Ambiguous</button>
+            </div>
+            <strong id="example"></strong>
+            <p id="explanation"></p>
+          </div>
+        </article>
+        <article id="adaptive">
+          <i data-icon="GitFork"></i>
+          <h3>Adaptive search & parallel batching</h3>
+          <p>
+            Scout widens thin searches and splits large results into parallel
+            batches.
+          </p>
+          <div class="widget">
+            <div class="row">
+              <span class="tag">Auto-routed</span>
+              <div class="switch">
+                <button data-volume="0">Low volume</button
+                ><button data-volume="1">High volume</button>
+              </div>
+            </div>
+            <div class="flow"></div>
+            <p id="step"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap" id="signal">
+      <div class="eyebrow">02 &nbsp; / &nbsp; Market signal</div>
+      <h2>What does the <em>market pay?</em></h2>
+      <article class="trend">
+        <h3>Compensation & demand distribution</h3>
+        <p id="caption"></p>
+        <div
+          id="chart"
+          tabindex="0"
+          role="slider"
+          aria-label="Annual salary percentiles"
+          aria-valuemin="0"
+          aria-valuemax="4"
+        >
+          <svg
+            viewBox="0 0 1000 180"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path />
+          </svg>
+          <div class="marker"><output></output></div>
+          <div class="ticks">
+            <span>P10</span><span>P25</span><span>Median</span><span>P75</span
+            ><span>P90</span>
+          </div>
+        </div>
+      </article>
+    </section>
+    <article class="wrap twilight">
+      <h2>Turn any hiring request into<br /><em>traceable evidence.</em></h2>
+      <a class="pill" href="#console" data-tab="Builder"
+        >Run a Scout Brief<i data-icon="ArrowRight"></i
+      ></a>
+    </article>
+    <footer class="wrap">
+      <a class="brand" href="#top"><span class="logo"></span>Talent Scout</a>
+      <a href="/architecture">Architecture Write-up</a
+      ><a href="#console" data-tab="Runs">Sample Runs</a
+      ><a href="/docs">API Docs</a
+      ><button id="repo">GitHub Repo<i data-icon="ArrowUpRight"></i></button>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close"><i data-icon="X"></i></button>
+      <h3>Local repository</h3>
+      <p>
+        This project is available in the local Git workspace. Set SCOUT_REPO_URL
+        in .env to link a published repository.
+      </p>
+    </dialog>
+  </body>
+</html>
