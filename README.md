@@ -140,6 +140,18 @@ request budgets, HTTPS and retention controls. Runs and preferences are in proce
 and disappear on restart. Anyone with network access can start a run. Use an
 authenticated persistent store and shared checkpointer before scaling out.
 
+### Vercel
+
+Select the repository root and the FastAPI preset. Leave Build Command, Install
+Command and Output Directory overrides unset. Vercel loads `scout.api:app` and
+runs the Vite build declared in `pyproject.toml`. Keep its dependency pins in
+sync with `requirements.txt`. Check `/`, `/api/samples` and `/docs` after deploy.
+
+The offline demo needs no credentials. Keep paid keys off public, unauthenticated
+deployments. MemorySaver and InMemoryStore belong to one process. A cold start or
+a request routed to another instance can lose paused runs and preferences.
+Use shared storage for reliable multi-request sessions.
+
 ## Verification
 
 ```sh
