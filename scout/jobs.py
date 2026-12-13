@@ -11,7 +11,8 @@ import httpx
 from langchain_core.tools import tool
 from pydantic import Field
 
-from .models import messages
+from .gemini import GeminiExhausted
+from .models import invoke_model, messages
 from .schema import Country, Posting, Strict, Text
 
 UNITS = {
@@ -167,15 +168,14 @@ def fetch_live(s, models, warnings):
             needed=plan.target_postings - len(s["deduped_postings"]),
         )
     )
+    prompt = messages(
+        "Call search_jobs one or more times to reach needed results. Select title variants and pages (50 ads/page, up to six calls). Prefer the primary title, then synonyms. Use exact approved filters. On expansion retry the first page with wider radius and dates.",
+        data,
+    )
     for model in models:
         for _ in range(2):
             try:
-                result = model.bind_tools([search_jobs]).invoke(
-                    messages(
-                        "Call search_jobs one or more times to reach needed results. Select title variants and pages (50 ads/page, up to six calls). Prefer the primary title, then synonyms. Use exact approved filters. On expansion retry the first page with wider radius and dates.",
-                        data,
-                    )
-                )
+                result = invoke_model(model, prompt, warnings, tools=[search_jobs])
                 for call in result.tool_calls[:6]:
                     if call["name"] != "search_jobs":
                         continue
@@ -187,6 +187,8 @@ def fetch_live(s, models, warnings):
                         and q not in calls
                     ):
                         calls.append(q)
+            except GeminiExhausted:
+                break
             except Exception:
                 warnings.append("Model tool selection failed.")
             if calls:

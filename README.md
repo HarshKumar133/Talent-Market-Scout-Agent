@@ -60,8 +60,9 @@ The publisher strip is illustrative. No other job platforms are queried.
 | Variable | Purpose |
 | --- | --- |
 | ADZUNA_APP_ID, ADZUNA_APP_KEY | [Adzuna credentials](https://developer.adzuna.com/) for job search |
-| SCOUT_MODEL | Provider and model, e.g. `openai:gpt-4.1-mini`, `google_genai:gemini-2.5-flash`, `anthropic:claude-sonnet-4-5` |
-| OPENAI_API_KEY, GOOGLE_API_KEY, ANTHROPIC_API_KEY | Set the corresponding provider key for each selected model |
+| SCOUT_MODEL | Provider and model, e.g. `google_genai:gemini-3.1-flash-lite`, `openai:gpt-4.1-mini`, `anthropic:claude-sonnet-4-5` |
+| GOOGLE_API_KEY | One Gemini key or a comma-separated list in priority order. Also accepts `GEMINI_API_KEY` if `GOOGLE_API_KEY` is empty. |
+| OPENAI_API_KEY, ANTHROPIC_API_KEY | Set the corresponding key if using either provider |
 | SCOUT_FALLBACK_MODEL | Optional secondary provider and model in the same format |
 | SCOUT_FX | Optional JSON object of units per USD, including source and target rates. USD defaults to 1. Use current positive rates. |
 | SCOUT_REPO_URL | Optional public GitHub URL for the footer. When unset the footer explains the local workspace. |
@@ -71,6 +72,23 @@ The graph attempts each structured response twice per model. A bad response fall
 back to deterministic extraction or synthesis and adds a warning. Invalid tool
 choices fall back to the first approved query. Live failures never substitute demo ads.
 Missing credentials return HTTP 503 before any jobs fetch. Live runs can incur charges.
+
+### Gemini key failover
+
+Set `SCOUT_MODEL=google_genai:gemini-3.1-flash-lite` and provide your authorised
+keys in one server-side variable, for example `GOOGLE_API_KEY=first,second,third`.
+Restart the server after changing keys. On Vercel, use private environment
+variables and redeploy. Never use a `VITE_` prefix for credentials.
+
+Scout uses the current key until a Gemini rate limit (429 or RESOURCE_EXHAUSTED).
+It retries the same model operation on the next available key, skipping duplicates
+and keys in cooldown. Cooldown follows Google’s retry hints or defaults to 60 seconds.
+Each key gets at most one attempt per rotation. Once all keys are cooling down,
+Scout tries the configured fallback model or continues with deterministic processing.
+Authentication failures and validation errors do not rotate keys. Workers share
+cooldowns within one server process. Separate serverless instances have separate state.
+[Gemini quotas apply per project](https://ai.google.dev/gemini-api/docs/rate-limits),
+so keys on the same project share the same limits.
 
 ## How to read a brief
 
