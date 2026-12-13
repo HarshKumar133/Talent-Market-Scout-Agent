@@ -1,0 +1,118 @@
+{
+  "thread_id": "dba092a4-8b6b-40ed-9de7-0c17e5c73d19",
+  "node_trace": [
+    {
+      "node": "intake",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.198049+00:00",
+      "count": 0
+    },
+    {
+      "node": "plan_search",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.198547+00:00",
+      "count": 3
+    },
+    {
+      "node": "fetch_postings",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.200407+00:00",
+      "count": 124
+    },
+    {
+      "node": "dispatch_batches",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.200680+00:00",
+      "count": 3
+    },
+    {
+      "node": "analyze_batch",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.203910+00:00",
+      "count": 48
+    },
+    {
+      "node": "analyze_batch",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.204902+00:00",
+      "count": 48
+    },
+    {
+      "node": "analyze_batch",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.205495+00:00",
+      "count": 28
+    },
+    {
+      "node": "merge_analyses",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.206026+00:00",
+      "count": 124
+    },
+    {
+      "node": "write_brief",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.206339+00:00",
+      "count": 5
+    }
+  ],
+  "search_history": [
+    {
+      "plan": {
+        "title_variants": [
+          "Data Analyst",
+          "Data Analytics Specialist",
+          "BI Analyst"
+        ],
+        "location": "Bangalore",
+        "country": "in",
+        "date_range_days": 30,
+        "target_postings": 100,
+        "radius_km": 20
+      },
+      "queries": [
+        {
+          "fixture": true,
+          "size": 124
+        }
+      ],
+      "received": 129,
+      "unique": 124
+    }
+  ],
+  "metrics": {
+    "count": 124,
+    "recency": {
+      "0–7 days": 34,
+      "8–30 days": 90
+    },
+    "employers": {
+      "Northstar Labs": 1,
+      "Fieldwork Labs": 1,
+      "Arcwell Labs": 1,
+      "Meridian Labs": 1,
+      "Harbour Labs": 1
+    },
+    "skills": {
+      "Python": 109,
+      "SQL": 97,
+      "Excel": 85,
+      "PostgreSQL": 72,
+      "Tableau": 60,
+      "Power BI": 48
+    },
+    "disclosed": 93,
+    "disclosure_pct": 75.0,
+    "paid": 93,
+    "percentiles": {
+      "p10": 593352.0,
+      "p25": 683880.0,
+      "p50": 854440.0,
+      "p75": 1018440.0,
+      "p90": 1115528.0
+    },
+    "currency": "INR"
+  },
+  "assumptions": [],
+  "api_warnings": []
+}

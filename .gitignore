@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+.scout/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+runs/
+.DS_Store
+*.pdf
+requirements.md
+DESIGN.md
+tasks.md

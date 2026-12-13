@@ -1,0 +1,52 @@
+{
+  "summary": "The demo includes 124 relevant ads for Data Analyst in Bangalore. 75.0% disclose pay, with a comparable annual median of INR 854,440.00.",
+  "insights": [
+    {
+      "finding": "124 unique ads, 34 posted within a week. Top employers: Northstar Labs (1), Fieldwork Labs (1), Arcwell Labs (1), Meridian Labs (1), Harbour Labs (1).",
+      "confidence": "High",
+      "posting_count": 124
+    },
+    {
+      "finding": "Median INR 854,440.00 per year. Middle 50%: INR 683,880.00 – INR 1,018,440.00 annually.",
+      "confidence": "High",
+      "posting_count": 93
+    },
+    {
+      "finding": "109 of 124 ads mention Python.",
+      "confidence": "High",
+      "posting_count": 109
+    },
+    {
+      "finding": "97 of 124 ads mention SQL.",
+      "confidence": "High",
+      "posting_count": 97
+    },
+    {
+      "finding": "85 of 124 ads mention Excel.",
+      "confidence": "High",
+      "posting_count": 85
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": "INR 683,880.00 – INR 1,018,440.00 annually",
+    "skills": [
+      "Python",
+      "SQL",
+      "Excel",
+      "PostgreSQL",
+      "Tableau"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "34 of 124 ads opened this week. Lead with clear pay and the most requested skills."
+  },
+  "run_notes": [
+    "Synthetic offline demo. These are illustrative figures.",
+    "129 raw, 124 unique relevant, 124 analysed in 3 batches.",
+    "Pay disclosed by 93/124 (75.00%). 93 comparable. Annual factors: 2,080 hours, 260 days, 52 weeks or 12 months.",
+    "0 search expansions. Outlook reflects posting activity only. Candidate supply is unobserved.",
+    "Round 1 with Data Analyst, Data Analytics Specialist, BI Analyst in Bangalore, 20 km, 30 days."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "thread_id": "8f7ddef0-e913-4ced-872c-8e91e5134adc",
+  "node_trace": [
+    {
+      "node": "intake",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.210477+00:00",
+      "count": 0
+    },
+    {
+      "node": "clarify_request",
+      "status": "interrupted",
+      "timestamp": "2026-12-13T14:11:32.211368+00:00",
+      "count": 0
+    },
+    {
+      "node": "clarify_request",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.212612+00:00",
+      "count": 2
+    },
+    {
+      "node": "plan_search",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.212929+00:00",
+      "count": 3
+    },
+    {
+      "node": "approve_plan",
+      "status": "interrupted",
+      "timestamp": "2026-12-13T14:11:32.213666+00:00",
+      "count": 0
+    },
+    {
+      "node": "approve_plan",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.214248+00:00",
+      "count": 100
+    },
+    {
+      "node": "fetch_postings",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.215802+00:00",
+      "count": 124
+    },
+    {
+      "node": "dispatch_batches",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.216072+00:00",
+      "count": 3
+    },
+    {
+      "node": "analyze_batch",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.219667+00:00",
+      "count": 48
+    },
+    {
+      "node": "analyze_batch",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.221071+00:00",
+      "count": 48
+    },
+    {
+      "node": "analyze_batch",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.221806+00:00",
+      "count": 28
+    },
+    {
+      "node": "merge_analyses",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.222206+00:00",
+      "count": 124
+    },
+    {
+      "node": "write_brief",
+      "status": "completed",
+      "timestamp": "2026-12-13T14:11:32.222447+00:00",
+      "count": 5
+    }
+  ],
+  "search_history": [
+    {
+      "plan": {
+        "title_variants": [
+          "Software Engineer",
+          "Software Developer",
+          "Application Engineer"
+        ],
+        "location": "Austin, Texas",
+        "country": "us",
+        "date_range_days": 30,
+        "target_postings": 100,
+        "radius_km": 20
+      },
+      "queries": [
+        {
+          "fixture": true,
+          "size": 124
+        }
+      ],
+      "received": 129,
+      "unique": 124
+    }
+  ],
+  "metrics": {
+    "count": 124,
+    "recency": {
+      "0–7 days": 34,
+      "8–30 days": 90
+    },
+    "employers": {
+      "Northstar Labs": 1,
+      "Fieldwork Labs": 1,
+      "Arcwell Labs": 1,
+      "Meridian Labs": 1,
+      "Harbour Labs": 1
+    },
+    "skills": {
+      "Python": 109,
+      "Kubernetes": 97,
+      "JavaScript": 85,
+      "PostgreSQL": 72,
+      "AWS": 60,
+      "Docker": 48
+    },
+    "disclosed": 93,
+    "disclosure_pct": 75.0,
+    "paid": 93,
+    "percentiles": {
+      "p10": 68018.4,
+      "p25": 78396.0,
+      "p50": 97948.0,
+      "p75": 116748.0,
+      "p90": 127877.6
+    },
+    "currency": "USD"
+  },
+  "assumptions": [],
+  "api_warnings": []
+}

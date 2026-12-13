@@ -1,0 +1,10 @@
+{
+  "questions": {
+    "role": "Which specific role should we search for, such as Software Engineer or Civil Engineer?",
+    "location": "Which city in Texas, or the whole region?"
+  },
+  "answers": {
+    "role": "Software Engineer",
+    "location": "Austin, Texas"
+  }
+}
