@@ -1,49 +1,25 @@
-# Talent Market Scout · Engineering note
+# Talent Market Scout Agent
 
-## A graph with two decisions
+Scout turns a role and location into a hiring brief. Recruiters can trace the recommended title, skills and pay range back to the job ads behind them.
 
-Each search gets a UUID. Intake keeps raw_request for audit, user_id for preferences and
-mode to isolate fixtures. It snapshots preferences, parses role, location, country,
-seniority, work_mode and currency, then routes on is_clear. Missing or broad fields
-produce clarifying_questions. The graph records clarifying_answers and turns unresolved
-ambiguity into explicit assumptions after one round. Unsupported locations stay
-paused until a supported location is supplied. Plan edits recheck the country
-and update the default reporting currency.
+## Architecture
 
-plan_search builds search_plan with equivalent titles, market, radius, days and target.
-enable_plan_approval controls a second pause. plan_approved records actual sign-off.
-A LangChain model selects queries and pages through a bound Adzuna tool. We validate
-arguments against the plan. search_history preserves each attempt, raw_postings keep
-provider evidence and deduped_postings retain relevant unique ads. Below target, broaden_search
-widens the plan and increments retry_count up to twice. api_warnings surface degraded results.
+FastAPI and the command line share one [LangGraph workflow](scout/graph.py). Scout uses Gemini through LangChain to interpret the request and select Adzuna queries. Scout checks each query against the search plan, filters for relevant titles and removes duplicates. If results fall short, it broadens the search up to twice.
 
-dispatch_batches partitions by batch_size. Send gives each worker only its posting_batches
-slice. An additive reducer collects batch_analyses. Workers verify model-extracted quotes
-and skill mentions against source text. merged_analysis computes percentiles over individual
-annual midpoints once ten ads and 10% coverage are available. A title vote
-goes to the longest planned phrase in each ad. Posting dates, employer counts
-and search scope determine how strongly the brief interprets recent demand. Structured synthesis locks evidence counts
-and confidence, retries invalid output and can fall back to a validated deterministic brief.
-brief_markdown renders that same object. node_trace records timing, branch outcomes and counts.
+LangGraph’s `Send` distributes batches of up to 50 ads across parallel workers. Workers check extracted skills and salary quotes against each ad. Python then pools individual annual pay figures across batches to calculate percentiles. Each ad gets one vote for its longest matching title phrase. Scout validates the model’s final brief against those results before exporting JSON and Markdown.
 
-## Pause and resume
+## Human-in-the-loop
 
-interrupt() checkpoints the question or editable plan. Command(resume=value) uses the
-same thread_id, replaying the interrupted node from its start. The pause comes before
-side effects. MemorySaver isolates searches while InMemoryStore indexes preferences by
-user across threads. Both live in one process and reset on restart.
+**Clarify the request.** “Engineer, Texas” could describe several professions and markets. Scout paused to ask for a specialty and city. The [saved answers](samples/live_austin/clarification_qa.json) narrowed the search to Software Engineer in Austin. Clear requests skip this step.
 
-## What can go wrong
+**Review the plan.** Before contacting Adzuna, recruiters can optionally edit titles, location, radius, date window and target count. LangGraph saves a checkpoint at each `interrupt()`. A `Command(resume=...)` continues the same thread. A separate store remembers preferences across searches.
 
-A posting is a demand signal. It cannot measure candidate supply. Missing salaries bias
-quartiles, short descriptions hide skills and inferred rates can be wrong. A company/title/place
-fingerprint can collapse separate vacancies. Equivalent titles may drift into adjacent roles,
-and geographic expansion changes the population. A single provider skews coverage. An exact
-text match still cannot distinguish a required skill from a passing reference.
+## Failure modes
 
-## Next iteration
+- **Sparse pay data.** A band requires at least 10 comparable salaries covering at least 10% of relevant ads. [Bangalore](samples/live_bangalore/brief.md) had 4 of 39, so Scout withheld the band. [Austin](samples/live_austin/brief.md) had 19 of 47. The middle 50% ranged from **USD 149,650 to 174,800** per year. Both missed the 100-ad target and received low confidence.
+- **Search bias.** Wider searches can mix neighbouring markets. Recent postings indicate employer demand, but cannot establish how many candidates are available.
+- **Invalid model output.** Scout retries failed validation. If retries fail, it uses a template built from verified figures and records a warning.
 
-Evaluate retrieval and extraction on manually labelled ads across markets. Calibrate
-outlook against observed time-to-fill. Add dated exchange rates, authenticated tenancy,
-per-user budgets and persistent PostgreSQL checkpoints with retention limits.
+## What’s next
 
+First, measure salary parsing errors and missed duplicates against manually labelled ads. Then compare outlook labels with actual time to fill. Before scaling beyond one server process, move checkpoints and preferences to persistent storage so restarts preserve paused searches.
