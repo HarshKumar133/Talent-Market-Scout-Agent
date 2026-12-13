@@ -149,13 +149,15 @@ def intake(s, store, models):
     pref = Preferences.model_validate(item.value if item else {})
     warnings = []
     parsed = parse(s["raw_request"], models, warnings)
-    role, location = parsed.role[:120], parsed.location[:120]
+    role, location = parsed.role[:120].strip(), parsed.location[:120].strip()
     questions = {}
     if role.lower() in GENERIC | VAGUE or not any(c.isalpha() for c in role):
         questions["role"] = (
             f"Which specific role should we search for{', such as Software Engineer or Civil Engineer' if role.lower() == 'engineer' else ''}?"
         )
-    if location.lower() in BROAD | VAGUE or not any(c.isalpha() for c in location):
+    if location.lower().split(",")[0] in BROAD | VAGUE or not any(
+        c.isalpha() for c in location
+    ):
         questions["location"] = (
             f"Which city in {location}, or the whole region?"
             if location

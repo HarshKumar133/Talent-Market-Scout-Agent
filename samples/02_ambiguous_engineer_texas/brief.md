@@ -1,10 +1,10 @@
 # Talent market brief
 
-The demo includes 124 relevant ads for Software Engineer in Austin, Texas. 75.0% disclose pay, with a comparable annual median of USD 97,948.00.
+The demo includes 124 relevant ads for Software Engineer in Austin, Texas. 75.00% disclose pay, with a comparable annual median of USD 97,948.00.
 
 ## Insights
 
-- **High · 124 ads** — 124 unique ads, 34 posted within a week. Top employers: Northstar Labs (1), Fieldwork Labs (1), Arcwell Labs (1), Meridian Labs (1), Harbour Labs (1).
+- **High · 124 ads** — 124 unique ads, 34 posted within a week. Top employers: Northstar Labs (3), Fieldwork Labs (3), Arcwell Labs (3), Meridian Labs (3), Harbour Labs (3).
 - **High · 93 ads** — Median USD 97,948.00 per year. Middle 50%: USD 78,396.00 – USD 116,748.00 annually.
 - **High · 109 ads** — 109 of 124 ads mention Python.
 - **High · 97 ads** — 97 of 124 ads mention Kubernetes.

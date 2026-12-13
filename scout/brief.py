@@ -101,7 +101,7 @@ def facts(s):
         *s["api_warnings"],
     ]
     first = f"{'The demo includes' if s['mode'] == 'demo' else 'The search found'} {n} relevant ads for {s['role']} in {s['location']}."
-    second = f"{m.disclosure_pct:.1f}% disclose pay" + (
+    second = f"{m.disclosure_pct:.2f}% disclose pay" + (
         f", with a comparable annual median of {money('p50')}." if p else "."
     )
     if not n:

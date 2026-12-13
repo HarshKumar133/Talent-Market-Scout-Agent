@@ -48,7 +48,7 @@ def words(text):
 
 
 def unique(rows, variants):
-    urls, keys = set(), set()
+    urls, keys, ids = set(), set(), set()
     results = []
     for p in rows:
         title = set(words(p.title).split())
@@ -56,9 +56,10 @@ def unique(rows, variants):
             continue
         key = tuple(map(words, (p.company, p.title, p.location)))
         url = canonical(p.url)
-        if (url and url in urls) or key in keys:
+        if (url and url in urls) or key in keys or p.id in ids:
             continue
         keys.add(key)
+        ids.add(p.id)
         if url:
             urls.add(url)
         results.append(p)
@@ -261,6 +262,11 @@ def demo_rows(s, size=124):
         "Insights",
     ]
     rows = []
+    # Preserve ad identity and attributes when the graph broadens the query.
+    original = (
+        s["search_history"][0]["plan"] if s["search_history"] else plan.model_dump()
+    )
+    titles = original["title_variants"]
     for i in range(min(size, plan.target_postings + 24)):
         tech = "Engineer" in plan.title_variants[0]
         skills = [
@@ -280,11 +286,11 @@ def demo_rows(s, size=124):
         rows.append(
             Posting(
                 id=f"demo-{i}",
-                company=f"{stems[i % 16]} {groups[i // 16 % 10]}",
-                title=plan.title_variants[(i // 160 + i) % len(plan.title_variants)],
+                company=f"{stems[(i // len(titles)) % 16]} {groups[i // (16 * len(titles)) % 10]}",
+                title=titles[i % len(titles)],
                 location=plan.location,
                 url=f"https://example.invalid/jobs/{i}",
-                age_days=(i * 7) % plan.date_range_days,
+                age_days=(i * 7) % original["date_range_days"],
                 currency=units,
                 low=annual if i % 4 else None,
                 description=description,

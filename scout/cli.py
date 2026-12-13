@@ -18,6 +18,7 @@ def save(folder, request, result, trace):
             json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
         )
 
+    sources = {p.id: p.url for p in s["deduped_postings"]}
     dump("request", request.model_dump())
     dump("brief", s["brief"].model_dump())
     dump(
@@ -27,6 +28,11 @@ def save(folder, request, result, trace):
             node_trace=trace,
             search_history=s["search_history"],
             metrics=s["merged_analysis"].model_dump(),
+            evidence=[
+                dict(**r.model_dump(), url=sources[r.id])
+                for b in s["batch_analyses"]
+                for r in b.records
+            ],
             assumptions=s["assumptions"],
             api_warnings=s["api_warnings"],
         ),
@@ -41,9 +47,7 @@ def save(folder, request, result, trace):
 
 def run(scout, request, folder=None, scripted=None):
     result = scout.start(request)
-    pauses = []
     while pause := result["interrupt_payload"]:
-        pauses.append(result["node_trace"][-1])
         if pause["kind"] == "clarify":
             command = Resume(
                 answers=scripted
@@ -65,7 +69,7 @@ def run(scout, request, folder=None, scripted=None):
                         print(exc)
             command = Resume(plan=plan)
         result = scout.resume(result["thread_id"], command)
-    trace = sorted(pauses + result["node_trace"], key=lambda t: t["timestamp"])
+    trace = sorted(result["node_trace"], key=lambda t: t["timestamp"])
     save(folder or Path("runs") / result["thread_id"], request, result, trace)
     return result
 

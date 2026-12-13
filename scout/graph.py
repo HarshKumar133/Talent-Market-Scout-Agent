@@ -239,10 +239,35 @@ class Scout:
     def config(thread):
         return {"configurable": {"thread_id": thread}, "max_concurrency": 4}
 
-    def start(self, request: Request):
-        thread = str(uuid4())
+    def start(self, request: Request, thread=None):
+        thread = thread or str(uuid4())
         self.graph.invoke(request.model_dump(), self.config(thread))
         return self.get(thread)
+
+    def progress(self, thread):
+        """Lightweight read of the latest checkpoint while invoke is running."""
+        snapshot = self.graph.get_state(self.config(thread))
+        state = snapshot.values
+        return dict(
+            next=snapshot.next[:1],
+            node_trace=state.get("node_trace", []),
+            state={
+                k: state[k]
+                for k in (
+                    "role",
+                    "location",
+                    "currency",
+                    "work_mode",
+                    "seniority",
+                    "mode",
+                    "retry_count",
+                    "search_plan",
+                    "search_history",
+                    "merged_analysis",
+                )
+                if k in state
+            },
+        )
 
     def get(self, thread):
         snapshot = self.graph.get_state(self.config(thread))
@@ -252,10 +277,16 @@ class Scout:
         state = snapshot.values
         entries = state.get("node_trace", [])
         if pause:
-            entries = entries + trace(snapshot.next[0], status="interrupted")
+            entry = trace(snapshot.next[0], status="interrupted")[0]
+            entry["timestamp"] = snapshot.created_at
+            entries = entries + [entry]
         return dict(
             thread_id=thread,
-            status="interrupted" if pause else "completed",
+            status="interrupted"
+            if pause
+            else "completed"
+            if "brief" in state
+            else "running",
             interrupt_payload=pause,
             node_trace=entries,
             state=state,
@@ -263,7 +294,8 @@ class Scout:
 
     def resume(self, thread, data: Resume):
         with self.locks[hash(thread) % len(self.locks)]:
-            pause = self.get(thread)["interrupt_payload"]
+            current = self.get(thread)
+            pause = current["interrupt_payload"]
             if not pause:
                 raise ValueError("Run is already complete.")
             if pause["kind"] == "clarify":
@@ -278,5 +310,10 @@ class Scout:
                 if data.plan is None or data.answers is not None:
                     raise ValueError("Provide an approved search plan.")
                 value = data.plan.model_dump()
-            self.graph.invoke(Command(resume=value), self.config(thread))
+            self.graph.invoke(
+                Command(
+                    resume=value, update={"node_trace": current["node_trace"][-1:]}
+                ),
+                self.config(thread),
+            )
             return self.get(thread)

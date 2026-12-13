@@ -1,82 +1,82 @@
 {
-  "thread_id": "8f7ddef0-e913-4ced-872c-8e91e5134adc",
+  "thread_id": "353360cd-ddb2-42a1-87d7-3d38742a5023",
   "node_trace": [
     {
       "node": "intake",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.210477+00:00",
+      "timestamp": "2026-12-13T14:25:39.827110+00:00",
       "count": 0
     },
     {
       "node": "clarify_request",
       "status": "interrupted",
-      "timestamp": "2026-12-13T14:11:32.211368+00:00",
+      "timestamp": "2026-12-13T14:25:39.827288+00:00",
       "count": 0
     },
     {
       "node": "clarify_request",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.212612+00:00",
+      "timestamp": "2026-12-13T14:25:39.829663+00:00",
       "count": 2
     },
     {
       "node": "plan_search",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.212929+00:00",
+      "timestamp": "2026-12-13T14:25:39.830159+00:00",
       "count": 3
     },
     {
       "node": "approve_plan",
       "status": "interrupted",
-      "timestamp": "2026-12-13T14:11:32.213666+00:00",
+      "timestamp": "2026-12-13T14:25:39.830356+00:00",
       "count": 0
     },
     {
       "node": "approve_plan",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.214248+00:00",
+      "timestamp": "2026-12-13T14:25:39.831748+00:00",
       "count": 100
     },
     {
       "node": "fetch_postings",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.215802+00:00",
+      "timestamp": "2026-12-13T14:25:39.833541+00:00",
       "count": 124
     },
     {
       "node": "dispatch_batches",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.216072+00:00",
+      "timestamp": "2026-12-13T14:25:39.835140+00:00",
       "count": 3
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.219667+00:00",
+      "timestamp": "2026-12-13T14:25:39.837995+00:00",
       "count": 48
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.221071+00:00",
+      "timestamp": "2026-12-13T14:25:39.839322+00:00",
       "count": 48
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.221806+00:00",
+      "timestamp": "2026-12-13T14:25:39.840074+00:00",
       "count": 28
     },
     {
       "node": "merge_analyses",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.222206+00:00",
+      "timestamp": "2026-12-13T14:25:39.840550+00:00",
       "count": 124
     },
     {
       "node": "write_brief",
       "status": "completed",
-      "timestamp": "2026-12-13T14:11:32.222447+00:00",
+      "timestamp": "2026-12-13T14:25:39.840795+00:00",
       "count": 5
     }
   ],
@@ -111,11 +111,11 @@
       "8–30 days": 90
     },
     "employers": {
-      "Northstar Labs": 1,
-      "Fieldwork Labs": 1,
-      "Arcwell Labs": 1,
-      "Meridian Labs": 1,
-      "Harbour Labs": 1
+      "Northstar Labs": 3,
+      "Fieldwork Labs": 3,
+      "Arcwell Labs": 3,
+      "Meridian Labs": 3,
+      "Harbour Labs": 3
     },
     "skills": {
       "Python": 109,
@@ -137,6 +137,1719 @@
     },
     "currency": "USD"
   },
+  "evidence": [
+    {
+      "id": "demo-0",
+      "employer": "Northstar Labs",
+      "age_days": 0,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/0"
+    },
+    {
+      "id": "demo-1",
+      "employer": "Northstar Labs",
+      "age_days": 7,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 88924.0,
+      "url": "https://example.invalid/jobs/1"
+    },
+    {
+      "id": "demo-2",
+      "employer": "Northstar Labs",
+      "age_days": 14,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 116748.0,
+      "url": "https://example.invalid/jobs/2"
+    },
+    {
+      "id": "demo-3",
+      "employer": "Fieldwork Labs",
+      "age_days": 21,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 68620.0,
+      "url": "https://example.invalid/jobs/3"
+    },
+    {
+      "id": "demo-4",
+      "employer": "Fieldwork Labs",
+      "age_days": 28,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/4"
+    },
+    {
+      "id": "demo-5",
+      "employer": "Fieldwork Labs",
+      "age_days": 5,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 124268.0,
+      "url": "https://example.invalid/jobs/5"
+    },
+    {
+      "id": "demo-6",
+      "employer": "Arcwell Labs",
+      "age_days": 12,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 76140.0,
+      "url": "https://example.invalid/jobs/6"
+    },
+    {
+      "id": "demo-7",
+      "employer": "Arcwell Labs",
+      "age_days": 19,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 103964.0,
+      "url": "https://example.invalid/jobs/7"
+    },
+    {
+      "id": "demo-8",
+      "employer": "Arcwell Labs",
+      "age_days": 26,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/8"
+    },
+    {
+      "id": "demo-9",
+      "employer": "Meridian Labs",
+      "age_days": 3,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 83660.0,
+      "url": "https://example.invalid/jobs/9"
+    },
+    {
+      "id": "demo-10",
+      "employer": "Meridian Labs",
+      "age_days": 10,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 111484.0,
+      "url": "https://example.invalid/jobs/10"
+    },
+    {
+      "id": "demo-11",
+      "employer": "Meridian Labs",
+      "age_days": 17,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 63356.0,
+      "url": "https://example.invalid/jobs/11"
+    },
+    {
+      "id": "demo-12",
+      "employer": "Harbour Labs",
+      "age_days": 24,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/12"
+    },
+    {
+      "id": "demo-13",
+      "employer": "Harbour Labs",
+      "age_days": 1,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 119004.0,
+      "url": "https://example.invalid/jobs/13"
+    },
+    {
+      "id": "demo-14",
+      "employer": "Harbour Labs",
+      "age_days": 8,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 70876.0,
+      "url": "https://example.invalid/jobs/14"
+    },
+    {
+      "id": "demo-15",
+      "employer": "Alpine Labs",
+      "age_days": 15,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 98700.0,
+      "url": "https://example.invalid/jobs/15"
+    },
+    {
+      "id": "demo-16",
+      "employer": "Alpine Labs",
+      "age_days": 22,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/16"
+    },
+    {
+      "id": "demo-17",
+      "employer": "Alpine Labs",
+      "age_days": 29,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 78396.0,
+      "url": "https://example.invalid/jobs/17"
+    },
+    {
+      "id": "demo-18",
+      "employer": "Linden Labs",
+      "age_days": 6,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 106220.0,
+      "url": "https://example.invalid/jobs/18"
+    },
+    {
+      "id": "demo-19",
+      "employer": "Linden Labs",
+      "age_days": 13,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 134044.0,
+      "url": "https://example.invalid/jobs/19"
+    },
+    {
+      "id": "demo-20",
+      "employer": "Linden Labs",
+      "age_days": 20,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/20"
+    },
+    {
+      "id": "demo-21",
+      "employer": "Juniper Labs",
+      "age_days": 27,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 113740.0,
+      "url": "https://example.invalid/jobs/21"
+    },
+    {
+      "id": "demo-22",
+      "employer": "Juniper Labs",
+      "age_days": 4,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 65612.0,
+      "url": "https://example.invalid/jobs/22"
+    },
+    {
+      "id": "demo-23",
+      "employer": "Juniper Labs",
+      "age_days": 11,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 93436.0,
+      "url": "https://example.invalid/jobs/23"
+    },
+    {
+      "id": "demo-24",
+      "employer": "Cedar Labs",
+      "age_days": 18,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/24"
+    },
+    {
+      "id": "demo-25",
+      "employer": "Cedar Labs",
+      "age_days": 25,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 73132.0,
+      "url": "https://example.invalid/jobs/25"
+    },
+    {
+      "id": "demo-26",
+      "employer": "Cedar Labs",
+      "age_days": 2,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 100956.0,
+      "url": "https://example.invalid/jobs/26"
+    },
+    {
+      "id": "demo-27",
+      "employer": "Beacon Labs",
+      "age_days": 9,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 128780.0,
+      "url": "https://example.invalid/jobs/27"
+    },
+    {
+      "id": "demo-28",
+      "employer": "Beacon Labs",
+      "age_days": 16,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/28"
+    },
+    {
+      "id": "demo-29",
+      "employer": "Beacon Labs",
+      "age_days": 23,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 108476.0,
+      "url": "https://example.invalid/jobs/29"
+    },
+    {
+      "id": "demo-30",
+      "employer": "Orchard Labs",
+      "age_days": 0,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 136300.0,
+      "url": "https://example.invalid/jobs/30"
+    },
+    {
+      "id": "demo-31",
+      "employer": "Orchard Labs",
+      "age_days": 7,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 88172.0,
+      "url": "https://example.invalid/jobs/31"
+    },
+    {
+      "id": "demo-32",
+      "employer": "Orchard Labs",
+      "age_days": 14,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/32"
+    },
+    {
+      "id": "demo-33",
+      "employer": "Pine Labs",
+      "age_days": 21,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 67868.0,
+      "url": "https://example.invalid/jobs/33"
+    },
+    {
+      "id": "demo-34",
+      "employer": "Pine Labs",
+      "age_days": 28,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 95692.0,
+      "url": "https://example.invalid/jobs/34"
+    },
+    {
+      "id": "demo-35",
+      "employer": "Pine Labs",
+      "age_days": 5,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 123516.0,
+      "url": "https://example.invalid/jobs/35"
+    },
+    {
+      "id": "demo-36",
+      "employer": "Everest Labs",
+      "age_days": 12,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/36"
+    },
+    {
+      "id": "demo-37",
+      "employer": "Everest Labs",
+      "age_days": 19,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 103212.0,
+      "url": "https://example.invalid/jobs/37"
+    },
+    {
+      "id": "demo-38",
+      "employer": "Everest Labs",
+      "age_days": 26,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 131036.0,
+      "url": "https://example.invalid/jobs/38"
+    },
+    {
+      "id": "demo-39",
+      "employer": "Bluebird Labs",
+      "age_days": 3,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 82908.0,
+      "url": "https://example.invalid/jobs/39"
+    },
+    {
+      "id": "demo-40",
+      "employer": "Bluebird Labs",
+      "age_days": 10,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/40"
+    },
+    {
+      "id": "demo-41",
+      "employer": "Bluebird Labs",
+      "age_days": 17,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 62604.0,
+      "url": "https://example.invalid/jobs/41"
+    },
+    {
+      "id": "demo-42",
+      "employer": "Cove Labs",
+      "age_days": 24,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 90428.0,
+      "url": "https://example.invalid/jobs/42"
+    },
+    {
+      "id": "demo-43",
+      "employer": "Cove Labs",
+      "age_days": 1,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 118252.0,
+      "url": "https://example.invalid/jobs/43"
+    },
+    {
+      "id": "demo-44",
+      "employer": "Cove Labs",
+      "age_days": 8,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/44"
+    },
+    {
+      "id": "demo-45",
+      "employer": "Willow Labs",
+      "age_days": 15,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 97948.0,
+      "url": "https://example.invalid/jobs/45"
+    },
+    {
+      "id": "demo-46",
+      "employer": "Willow Labs",
+      "age_days": 22,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 125772.0,
+      "url": "https://example.invalid/jobs/46"
+    },
+    {
+      "id": "demo-47",
+      "employer": "Willow Labs",
+      "age_days": 29,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 77644.0,
+      "url": "https://example.invalid/jobs/47"
+    },
+    {
+      "id": "demo-48",
+      "employer": "Northstar Works",
+      "age_days": 6,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/48"
+    },
+    {
+      "id": "demo-49",
+      "employer": "Northstar Works",
+      "age_days": 13,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 133292.0,
+      "url": "https://example.invalid/jobs/49"
+    },
+    {
+      "id": "demo-50",
+      "employer": "Northstar Works",
+      "age_days": 20,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 85164.0,
+      "url": "https://example.invalid/jobs/50"
+    },
+    {
+      "id": "demo-51",
+      "employer": "Fieldwork Works",
+      "age_days": 27,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 112988.0,
+      "url": "https://example.invalid/jobs/51"
+    },
+    {
+      "id": "demo-52",
+      "employer": "Fieldwork Works",
+      "age_days": 4,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/52"
+    },
+    {
+      "id": "demo-53",
+      "employer": "Fieldwork Works",
+      "age_days": 11,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 92684.0,
+      "url": "https://example.invalid/jobs/53"
+    },
+    {
+      "id": "demo-54",
+      "employer": "Arcwell Works",
+      "age_days": 18,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 120508.0,
+      "url": "https://example.invalid/jobs/54"
+    },
+    {
+      "id": "demo-55",
+      "employer": "Arcwell Works",
+      "age_days": 25,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 72380.0,
+      "url": "https://example.invalid/jobs/55"
+    },
+    {
+      "id": "demo-56",
+      "employer": "Arcwell Works",
+      "age_days": 2,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/56"
+    },
+    {
+      "id": "demo-57",
+      "employer": "Meridian Works",
+      "age_days": 9,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 128028.0,
+      "url": "https://example.invalid/jobs/57"
+    },
+    {
+      "id": "demo-58",
+      "employer": "Meridian Works",
+      "age_days": 16,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 79900.0,
+      "url": "https://example.invalid/jobs/58"
+    },
+    {
+      "id": "demo-59",
+      "employer": "Meridian Works",
+      "age_days": 23,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 107724.0,
+      "url": "https://example.invalid/jobs/59"
+    },
+    {
+      "id": "demo-60",
+      "employer": "Harbour Works",
+      "age_days": 0,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/60"
+    },
+    {
+      "id": "demo-61",
+      "employer": "Harbour Works",
+      "age_days": 7,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 87420.0,
+      "url": "https://example.invalid/jobs/61"
+    },
+    {
+      "id": "demo-62",
+      "employer": "Harbour Works",
+      "age_days": 14,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 115244.0,
+      "url": "https://example.invalid/jobs/62"
+    },
+    {
+      "id": "demo-63",
+      "employer": "Alpine Works",
+      "age_days": 21,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 67116.0,
+      "url": "https://example.invalid/jobs/63"
+    },
+    {
+      "id": "demo-64",
+      "employer": "Alpine Works",
+      "age_days": 28,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/64"
+    },
+    {
+      "id": "demo-65",
+      "employer": "Alpine Works",
+      "age_days": 5,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 122764.0,
+      "url": "https://example.invalid/jobs/65"
+    },
+    {
+      "id": "demo-66",
+      "employer": "Linden Works",
+      "age_days": 12,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 74636.0,
+      "url": "https://example.invalid/jobs/66"
+    },
+    {
+      "id": "demo-67",
+      "employer": "Linden Works",
+      "age_days": 19,
+      "skills": [
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 102460.0,
+      "url": "https://example.invalid/jobs/67"
+    },
+    {
+      "id": "demo-68",
+      "employer": "Linden Works",
+      "age_days": 26,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/68"
+    },
+    {
+      "id": "demo-69",
+      "employer": "Juniper Works",
+      "age_days": 3,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 82156.0,
+      "url": "https://example.invalid/jobs/69"
+    },
+    {
+      "id": "demo-70",
+      "employer": "Juniper Works",
+      "age_days": 10,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 109980.0,
+      "url": "https://example.invalid/jobs/70"
+    },
+    {
+      "id": "demo-71",
+      "employer": "Juniper Works",
+      "age_days": 17,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 61852.0,
+      "url": "https://example.invalid/jobs/71"
+    },
+    {
+      "id": "demo-72",
+      "employer": "Cedar Works",
+      "age_days": 24,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/72"
+    },
+    {
+      "id": "demo-73",
+      "employer": "Cedar Works",
+      "age_days": 1,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 117500.0,
+      "url": "https://example.invalid/jobs/73"
+    },
+    {
+      "id": "demo-74",
+      "employer": "Cedar Works",
+      "age_days": 8,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 69372.0,
+      "url": "https://example.invalid/jobs/74"
+    },
+    {
+      "id": "demo-75",
+      "employer": "Beacon Works",
+      "age_days": 15,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 97196.0,
+      "url": "https://example.invalid/jobs/75"
+    },
+    {
+      "id": "demo-76",
+      "employer": "Beacon Works",
+      "age_days": 22,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/76"
+    },
+    {
+      "id": "demo-77",
+      "employer": "Beacon Works",
+      "age_days": 29,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 76892.0,
+      "url": "https://example.invalid/jobs/77"
+    },
+    {
+      "id": "demo-78",
+      "employer": "Orchard Works",
+      "age_days": 6,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 104716.0,
+      "url": "https://example.invalid/jobs/78"
+    },
+    {
+      "id": "demo-79",
+      "employer": "Orchard Works",
+      "age_days": 13,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 132540.0,
+      "url": "https://example.invalid/jobs/79"
+    },
+    {
+      "id": "demo-80",
+      "employer": "Orchard Works",
+      "age_days": 20,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/80"
+    },
+    {
+      "id": "demo-81",
+      "employer": "Pine Works",
+      "age_days": 27,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 112236.0,
+      "url": "https://example.invalid/jobs/81"
+    },
+    {
+      "id": "demo-82",
+      "employer": "Pine Works",
+      "age_days": 4,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 64108.0,
+      "url": "https://example.invalid/jobs/82"
+    },
+    {
+      "id": "demo-83",
+      "employer": "Pine Works",
+      "age_days": 11,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 91932.0,
+      "url": "https://example.invalid/jobs/83"
+    },
+    {
+      "id": "demo-84",
+      "employer": "Everest Works",
+      "age_days": 18,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/84"
+    },
+    {
+      "id": "demo-85",
+      "employer": "Everest Works",
+      "age_days": 25,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 71628.0,
+      "url": "https://example.invalid/jobs/85"
+    },
+    {
+      "id": "demo-86",
+      "employer": "Everest Works",
+      "age_days": 2,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 99452.0,
+      "url": "https://example.invalid/jobs/86"
+    },
+    {
+      "id": "demo-87",
+      "employer": "Bluebird Works",
+      "age_days": 9,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 127276.0,
+      "url": "https://example.invalid/jobs/87"
+    },
+    {
+      "id": "demo-88",
+      "employer": "Bluebird Works",
+      "age_days": 16,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/88"
+    },
+    {
+      "id": "demo-89",
+      "employer": "Bluebird Works",
+      "age_days": 23,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 106972.0,
+      "url": "https://example.invalid/jobs/89"
+    },
+    {
+      "id": "demo-90",
+      "employer": "Cove Works",
+      "age_days": 0,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 134796.0,
+      "url": "https://example.invalid/jobs/90"
+    },
+    {
+      "id": "demo-91",
+      "employer": "Cove Works",
+      "age_days": 7,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 86668.0,
+      "url": "https://example.invalid/jobs/91"
+    },
+    {
+      "id": "demo-92",
+      "employer": "Cove Works",
+      "age_days": 14,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/92"
+    },
+    {
+      "id": "demo-93",
+      "employer": "Willow Works",
+      "age_days": 21,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 66364.0,
+      "url": "https://example.invalid/jobs/93"
+    },
+    {
+      "id": "demo-94",
+      "employer": "Willow Works",
+      "age_days": 28,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 94188.0,
+      "url": "https://example.invalid/jobs/94"
+    },
+    {
+      "id": "demo-95",
+      "employer": "Willow Works",
+      "age_days": 5,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 122012.0,
+      "url": "https://example.invalid/jobs/95"
+    },
+    {
+      "id": "demo-96",
+      "employer": "Northstar Partners",
+      "age_days": 12,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/96"
+    },
+    {
+      "id": "demo-97",
+      "employer": "Northstar Partners",
+      "age_days": 19,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 101708.0,
+      "url": "https://example.invalid/jobs/97"
+    },
+    {
+      "id": "demo-98",
+      "employer": "Northstar Partners",
+      "age_days": 26,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 129532.0,
+      "url": "https://example.invalid/jobs/98"
+    },
+    {
+      "id": "demo-99",
+      "employer": "Fieldwork Partners",
+      "age_days": 3,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 81404.0,
+      "url": "https://example.invalid/jobs/99"
+    },
+    {
+      "id": "demo-100",
+      "employer": "Fieldwork Partners",
+      "age_days": 10,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/100"
+    },
+    {
+      "id": "demo-101",
+      "employer": "Fieldwork Partners",
+      "age_days": 17,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 61100.0,
+      "url": "https://example.invalid/jobs/101"
+    },
+    {
+      "id": "demo-102",
+      "employer": "Arcwell Partners",
+      "age_days": 24,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 88924.0,
+      "url": "https://example.invalid/jobs/102"
+    },
+    {
+      "id": "demo-103",
+      "employer": "Arcwell Partners",
+      "age_days": 1,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 116748.0,
+      "url": "https://example.invalid/jobs/103"
+    },
+    {
+      "id": "demo-104",
+      "employer": "Arcwell Partners",
+      "age_days": 8,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/104"
+    },
+    {
+      "id": "demo-105",
+      "employer": "Meridian Partners",
+      "age_days": 15,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 96444.0,
+      "url": "https://example.invalid/jobs/105"
+    },
+    {
+      "id": "demo-106",
+      "employer": "Meridian Partners",
+      "age_days": 22,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 124268.0,
+      "url": "https://example.invalid/jobs/106"
+    },
+    {
+      "id": "demo-107",
+      "employer": "Meridian Partners",
+      "age_days": 29,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 76140.0,
+      "url": "https://example.invalid/jobs/107"
+    },
+    {
+      "id": "demo-108",
+      "employer": "Harbour Partners",
+      "age_days": 6,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/108"
+    },
+    {
+      "id": "demo-109",
+      "employer": "Harbour Partners",
+      "age_days": 13,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 131788.0,
+      "url": "https://example.invalid/jobs/109"
+    },
+    {
+      "id": "demo-110",
+      "employer": "Harbour Partners",
+      "age_days": 20,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 83660.0,
+      "url": "https://example.invalid/jobs/110"
+    },
+    {
+      "id": "demo-111",
+      "employer": "Alpine Partners",
+      "age_days": 27,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 111484.0,
+      "url": "https://example.invalid/jobs/111"
+    },
+    {
+      "id": "demo-112",
+      "employer": "Alpine Partners",
+      "age_days": 4,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/112"
+    },
+    {
+      "id": "demo-113",
+      "employer": "Alpine Partners",
+      "age_days": 11,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 91180.0,
+      "url": "https://example.invalid/jobs/113"
+    },
+    {
+      "id": "demo-114",
+      "employer": "Linden Partners",
+      "age_days": 18,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 119004.0,
+      "url": "https://example.invalid/jobs/114"
+    },
+    {
+      "id": "demo-115",
+      "employer": "Linden Partners",
+      "age_days": 25,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 70876.0,
+      "url": "https://example.invalid/jobs/115"
+    },
+    {
+      "id": "demo-116",
+      "employer": "Linden Partners",
+      "age_days": 2,
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/116"
+    },
+    {
+      "id": "demo-117",
+      "employer": "Juniper Partners",
+      "age_days": 9,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 126524.0,
+      "url": "https://example.invalid/jobs/117"
+    },
+    {
+      "id": "demo-118",
+      "employer": "Juniper Partners",
+      "age_days": 16,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 78396.0,
+      "url": "https://example.invalid/jobs/118"
+    },
+    {
+      "id": "demo-119",
+      "employer": "Juniper Partners",
+      "age_days": 23,
+      "skills": [
+        "JavaScript",
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 106220.0,
+      "url": "https://example.invalid/jobs/119"
+    },
+    {
+      "id": "demo-120",
+      "employer": "Cedar Partners",
+      "age_days": 0,
+      "skills": [
+        "Kubernetes",
+        "Python"
+      ],
+      "disclosed": false,
+      "annual": null,
+      "url": "https://example.invalid/jobs/120"
+    },
+    {
+      "id": "demo-121",
+      "employer": "Cedar Partners",
+      "age_days": 7,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 85916.0,
+      "url": "https://example.invalid/jobs/121"
+    },
+    {
+      "id": "demo-122",
+      "employer": "Cedar Partners",
+      "age_days": 14,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "PostgreSQL",
+        "Python"
+      ],
+      "disclosed": true,
+      "annual": 113740.0,
+      "url": "https://example.invalid/jobs/122"
+    },
+    {
+      "id": "demo-123",
+      "employer": "Beacon Partners",
+      "age_days": 21,
+      "skills": [
+        "AWS",
+        "Docker",
+        "JavaScript",
+        "Kubernetes",
+        "PostgreSQL"
+      ],
+      "disclosed": true,
+      "annual": 65612.0,
+      "url": "https://example.invalid/jobs/123"
+    }
+  ],
   "assumptions": [],
   "api_warnings": []
 }

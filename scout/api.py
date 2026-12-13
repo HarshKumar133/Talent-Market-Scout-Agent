@@ -2,7 +2,9 @@
 
 import json
 import os
+from contextlib import contextmanager
 from pathlib import Path
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
@@ -14,7 +16,7 @@ from .schema import Preferences, Request, Resume
 
 ROOT = Path(__file__).resolve().parent.parent
 engine = Scout()
-app = FastAPI(title="Talent Market Scout", version="1.0")
+app = FastAPI(title="Talent Market Scout", version="1.0", docs_url=None, redoc_url=None)
 
 
 @app.exception_handler(ConfigurationError)
@@ -22,9 +24,34 @@ async def missing_config(_, exc):
     return JSONResponse({"detail": str(exc)}, status_code=503)
 
 
+pending = {}
+
+
+@contextmanager
+def tracked(ticket, thread):
+    if ticket is None:
+        yield
+        return
+    if ticket in pending:
+        raise HTTPException(409, "Progress ticket already in use")
+    pending[ticket] = thread
+    try:
+        yield
+    finally:
+        pending.pop(ticket, None)
+
+
+@app.get("/api/progress/{ticket}")
+def progress(ticket: UUID):
+    thread = pending.get(ticket)
+    return engine.progress(thread) if thread else {"next": []}
+
+
 @app.post("/api/runs")
-def start(request: Request):
-    return engine.start(request)
+def start(request: Request, ticket: UUID | None = None):
+    thread = str(uuid4())
+    with tracked(ticket, thread):
+        return engine.start(request, thread)
 
 
 @app.get("/api/runs/{thread_id}")
@@ -36,9 +63,10 @@ def get(thread_id: str):
 
 
 @app.post("/api/runs/{thread_id}/resume")
-def resume(thread_id: str, data: Resume):
+def resume(thread_id: str, data: Resume, ticket: UUID | None = None):
     try:
-        return engine.resume(thread_id, data)
+        with tracked(ticket, thread_id):
+            return engine.resume(thread_id, data)
     except KeyError:
         raise HTTPException(404, "Unknown run") from None
     except ValueError as exc:
@@ -86,6 +114,7 @@ def samples():
                     clarifying_questions=qa.get("questions", {}),
                     clarifying_answers=qa.get("answers", {}),
                     merged_analysis=trace["metrics"],
+                    evidence=trace.get("evidence", []),
                     search_history=trace["search_history"],
                     retry_count=len(trace["search_history"]) - 1,
                     api_warnings=trace["api_warnings"],
@@ -107,6 +136,11 @@ def architecture():
 def config():
     url = os.getenv("SCOUT_REPO_URL", "")
     return {"repo": url if url.startswith("https://github.com/") else None}
+
+
+@app.get("/docs", include_in_schema=False)
+def documentation():
+    return FileResponse(ROOT / "scout" / "docs.html")
 
 
 dist = ROOT / "frontend" / "dist"

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Scout API</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:16px/1.65 system-ui;color:#0b1221;margin:60px auto;padding:0 5%;max-width:850px}a,b{color:#1544ec}summary{cursor:pointer;font-weight:600}details{padding:14px 0;border-bottom:1px solid #dde3ef}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6ff;padding:16px}</style></head>
+<body><a href="/">← Talent Scout</a><h1>Scout API</h1>
+<p>Start an offline run with the request below. If the response is interrupted, send an answers object keyed by question or the edited plan object to the resume endpoint on that thread. See the <a href="/openapi.json">OpenAPI contract</a> for all schemas.</p>
+<pre>POST /api/runs
+{"mode":"demo","raw_request":"Engineer, Texas"}
+
+POST /api/runs/{thread_id}/resume
+{"answers":{"role":"Software Engineer","location":"Austin"}}</pre>
+<h2>Endpoints</h2><section></section><h2>Models</h2><article></article>
+<script>
+function add(target,label,content){
+ const d=document.createElement('details'),title=document.createElement('summary'),body=document.createElement('pre')
+ title.textContent=label;body.textContent=JSON.stringify(content,null,2)
+ d.append(title,body);document.querySelector(target).append(d)
+}
+fetch('/openapi.json').then(r=>r.json()).then(spec=>{
+ for(const [path,verbs] of Object.entries(spec.paths))for(const [verb,data] of Object.entries(verbs))add('section',verb.toUpperCase()+' '+path,data)
+ for(const [name,model] of Object.entries(spec.components.schemas))add('article',name,model)
+})
+</script></body></html>
