@@ -6,6 +6,8 @@ import os
 import re
 from collections import Counter
 
+from .compensation import pay
+from .jobs import words
 from .models import structured
 from .schema import Batch, BatchOutput, Evidence, Metrics
 
@@ -14,6 +16,8 @@ ALIASES = {
     "JavaScript": ["JS", "JavaScript"],
     "Kubernetes": ["K8s", "Kubernetes"],
     "Power BI": ["PowerBI", "Power BI"],
+    "Go": ["Go", "Golang"],
+    "Generative AI": ["Generative AI", "GenAI"],
     "AWS": ["AWS", "Amazon Web Services"],
     "React": ["React", "React.js"],
     **{
@@ -29,7 +33,6 @@ ALIASES = {
             "Java",
             "TypeScript",
             "Azure",
-            "Go",
             "Spark",
             "Salesforce",
             "AutoCAD",
@@ -47,25 +50,10 @@ PATTERNS = {
     )
     for k, v in ALIASES.items()
 }
-FACTORS = {
-    "hour": 2080,
-    "hourly": 2080,
-    "hr": 2080,
-    "daily": 260,
-    "day": 260,
-    "monthly": 12,
-    "month": 12,
-    "year": 1,
-    "annual": 1,
-    "annually": 1,
-    "weekly": 52,
-    "week": 52,
-    "yr": 1,
-}
-PAY = re.compile(
-    r"(?:(USD|GBP|EUR|INR|CAD|AUD|[$£€₹])\s*)?(\d[\d,]*(?:\.\d+)?)\s*(k)?(?:\s*(?:-|–|to)\s*[$£€₹]?(\d[\d,]*(?:\.\d+)?)\s*(k)?)?\s*(?:/|per\s+|a\s+)?\s*(hourly|hour|hr|day|daily|monthly|month|year|yr|annually|annual|week|weekly)\b",
-    re.I,
-)
+
+
+# Distinguish the programming language from prose and go-to-market teams.
+PATTERNS["Go"] = re.compile(r"\b(?:Go(?![-\s]+to\b)|(?i:golang))\b")
 
 
 def rates(demo):
@@ -76,42 +64,6 @@ def rates(demo):
         return {"USD": 1, **{k: float(v) for k, v in fx.items() if 0 < float(v) < 1e6}}
     except (ValueError, TypeError, AttributeError):
         return {}
-
-
-def pay(p, quote, target, fx):
-    source = p.currency
-    low, high, period = p.low, p.high, p.period.lower()
-    if p.salary_predicted:
-        low = high = None
-    if low is None and high is None:
-        match = PAY.search(quote or p.description)
-        if not match:
-            return False, None
-        symbol, a, k, b, k2, period = match.groups()
-        if (
-            not symbol
-            and not (k or k2)
-            and not re.search(r"\b(pay|salary|wage)\b", p.description, re.I)
-        ):
-            return False, None
-        if symbol:
-            source = {
-                "$": p.currency if p.currency in ("CAD", "AUD") else "USD",
-                "₹": "INR",
-                "£": "GBP",
-                "€": "EUR",
-            }.get(symbol, symbol.upper())
-        low = float(a.replace(",", "")) * (1000 if k or (k2 and len(a) < 4) else 1)
-        high = float(b.replace(",", "")) * (1000 if k2 else 1) if b else low
-    nums = [x for x in (low, high) if x is not None]
-    if min(nums) <= 0 or period.lower() not in FACTORS:
-        return True, None
-    value = sum(nums) / len(nums) * FACTORS[period.lower()]
-    if source != target:
-        if source not in fx or target not in fx:
-            return True, None
-        value *= fx[target] / fx[source]
-    return True, round(value, 2) if math.isfinite(value) and 0 < value < 1e10 else None
 
 
 def analyze(index, rows, currency, models, fx):
@@ -150,7 +102,10 @@ def analyze(index, rows, currency, models, fx):
             for skill in extra.skills:
                 if (
                     1 < len(skill) <= 50
-                    and skill.lower() in p.description.lower()
+                    and skill.casefold() != "go"
+                    and re.search(
+                        r"(?<!\w)" + re.escape(skill) + r"(?!\w)", p.description, re.I
+                    )
                     and not any(rx.fullmatch(skill) for rx in PATTERNS.values())
                 ):
                     skills.add(skill.capitalize())
@@ -158,6 +113,7 @@ def analyze(index, rows, currency, models, fx):
         records.append(
             Evidence(
                 id=p.id,
+                title=p.title,
                 employer=p.company,
                 skills=sorted(skills),
                 age_days=p.age_days,
@@ -168,7 +124,23 @@ def analyze(index, rows, currency, models, fx):
     return Batch(index=index, records=records, warnings=warnings)
 
 
-def merge(batches, currency):
+def title_counts(rows, variants):
+    """Assign at most one vote per ad. Prefer a longer match, then plan order."""
+    ranked = sorted(
+        ((v, words(v).split()) for v in variants if words(v)),
+        key=lambda pair: -len(pair[1]),
+    )
+    votes = Counter()
+    for row in rows:
+        title = f" {words(row.title)} "
+        for variant, tokens in ranked:
+            if f" {' '.join(tokens)} " in title:
+                votes[variant] += 1
+                break
+    return {v: votes[v] for v in variants if votes[v]}
+
+
+def merge(batches, currency, variants=()):
     rows = [
         row for batch in sorted(batches, key=lambda b: b.index) for row in batch.records
     ]
@@ -185,7 +157,19 @@ def merge(batches, currency):
         return "0–7 days" if days <= 7 else "8–30 days" if days <= 30 else "31+ days"
 
     disclosed = sum(r.disclosed for r in rows)
+    required = max(10, math.ceil(len(rows) / 10))
+    known = [r for r in rows if r.employer and r.employer.casefold() != "unknown"]
     return Metrics(
+        pay_required=required,
+        employer_count=len({words(r.employer) for r in known}),
+        recent_employers=len(
+            {
+                words(r.employer)
+                for r in known
+                if r.age_days is not None and r.age_days <= 7
+            }
+        ),
+        title_counts=title_counts(rows, variants),
         count=len(rows),
         recency=dict(Counter(age(r.age_days) for r in rows)),
         employers=dict(
@@ -197,6 +181,6 @@ def merge(batches, currency):
         paid=len(amounts),
         currency=currency,
         percentiles={f"p{q}": percentile(q) for q in (10, 25, 50, 75, 90)}
-        if amounts
+        if len(amounts) >= required
         else {},
     )

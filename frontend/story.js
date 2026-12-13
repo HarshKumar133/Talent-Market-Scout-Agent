@@ -38,15 +38,22 @@ const chart = $("#chart"),
   keys = ["p10", "p25", "p50", "p75", "p90"];
 export function showSignal(s) {
   const m = s.merged_analysis;
+  const available = keys.every((key) => Number.isFinite(m.percentiles[key]));
   $("#caption").textContent = [
     s.role,
     s.location,
     m.count + " postings analysed",
     s.mode === "demo" ? "Synthetic demo" : "Adzuna",
-    m.paid ? "Annual pay" : "No comparable salaries",
+    available
+      ? "Annual pay"
+      : "Pay withheld · " +
+        m.paid +
+        " of " +
+        m.pay_required +
+        " required comparable ads",
   ].join(" · ");
-  chart.hidden = !m.paid;
-  if (!m.paid) return;
+  chart.hidden = !available;
+  if (!available) return;
   const vals = keys.map((k) => m.percentiles[k]),
     ys = vals.map((v) =>
       vals[0] === vals[4]

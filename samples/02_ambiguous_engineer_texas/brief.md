@@ -9,6 +9,7 @@ The demo includes 124 relevant ads for Software Engineer in Austin, Texas. 75.00
 - **High · 109 ads** — 109 of 124 ads mention Python.
 - **High · 97 ads** — 97 of 124 ads mention Kubernetes.
 - **High · 85 ads** — 85 of 124 ads mention JavaScript.
+- **Medium · 42 ads** — “Software Engineer” was a top planned title, matching 42 of 124 ads.
 
 ## Recommendations
 
@@ -18,7 +19,7 @@ The demo includes 124 relevant ads for Software Engineer in Austin, Texas. 75.00
 
 ## Hiring outlook
 
-**Competitive** — 34 of 124 ads opened this week. Lead with clear pay and the most requested skills.
+**Competitive** — 34 of 124 dated ads were posted within seven days across 29 named employers. The mix of posting dates and employers gives no clear signal of unusually high or low competition.
 
 ## Run notes
 
@@ -27,5 +28,6 @@ The demo includes 124 relevant ads for Software Engineer in Austin, Texas. 75.00
 - Which city in Texas, or the whole region? → Austin, Texas
 - 129 raw, 124 unique relevant, 124 analysed in 3 batches.
 - Pay disclosed by 93/124 (75.00%). 93 comparable. Annual factors: 2,080 hours, 260 days, 52 weeks or 12 months.
+- Each ad counts once toward the longest matching title phrase. Ties follow plan order.
 - 0 search expansions. Outlook reflects posting activity only. Candidate supply is unobserved.
 - Round 1 with Software Engineer, Software Developer, Application Engineer in Austin, Texas, 20 km, 30 days.

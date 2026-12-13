@@ -41,6 +41,21 @@ with sync_playwright() as driver:
             animations="disabled",
         )
         if dpr == 1:
+            # The saved Adzuna samples exercise both sides of the pay gate.
+            page.locator("aside [data-tab=Runs]").click()
+            snapshots = page.locator(".runrow").filter(has_text="Adzuna")
+            expect(snapshots).to_have_count(2)
+            snapshots.filter(has_text="Bangalore").click()
+            expect(page.locator("#chart")).to_be_hidden()
+            expect(page.locator("#caption")).to_contain_text("Pay withheld")
+            page.locator("aside [data-tab=Analytics]").click()
+            expect(page.locator(".panel")).to_contain_text("Matching titles")
+            expect(page.locator(".panel")).to_contain_text("at least 10 comparable ads")
+            page.locator("aside [data-tab=Runs]").click()
+            snapshots.filter(has_text="Texas").click()
+            expect(page.locator("#chart")).to_be_visible()
+            expect(page.locator("output")).to_contain_text("USD 169,050")
+            page.locator("aside [data-tab=Builder]").click()
             page.locator('[data-zoom="+"]').click()
             expect(page.locator(".zoom")).to_contain_text("110%")
             page.locator('[data-zoom="fit"]').click()

@@ -83,6 +83,7 @@ class BatchOutput(Strict):
 
 class Evidence(Strict):
     id: str
+    title: str = ""
     employer: str
     age_days: int | None
     skills: list[str]
@@ -104,6 +105,10 @@ class Metrics(Strict):
     disclosed: int
     disclosure_pct: float
     paid: int
+    pay_required: int = 10
+    employer_count: int = 0
+    recent_employers: int = 0
+    title_counts: dict[str, int] = Field(default_factory=dict)
     percentiles: dict[str, float]
     currency: Currency
 
@@ -148,10 +153,11 @@ class ScoutState(TypedDict, total=False):
     mode: Literal["demo", "live"]  # Explicit data source.
     role: str  # Effective occupation.
     location: str  # Effective search area.
-    country: Country  # Adzuna market code.
+    country: Country | None  # Adzuna market code.
     seniority: str | None  # Experience constraint.
     work_mode: Work  # Work arrangement or any.
-    currency: Currency  # Annual reporting unit.
+    currency_explicit: bool  # Request or saved preference overrides market defaults.
+    currency: Currency | None  # Annual reporting unit.
     preferences: Preferences  # Snapshot at intake.
     enable_plan_approval: bool  # Whether to interrupt before tool use.
     is_clear: bool  # Gate for the first interrupt.

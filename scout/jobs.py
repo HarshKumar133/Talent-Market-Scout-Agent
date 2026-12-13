@@ -5,7 +5,7 @@ import os
 import re
 import time
 from datetime import datetime, timezone
-from urllib.parse import parse_qsl, urlencode, urlsplit
+from urllib.parse import parse_qsl, unquote_plus, urlencode, urlsplit
 
 import httpx
 from langchain_core.tools import tool
@@ -25,6 +25,24 @@ UNITS = {
     "fr": "EUR",
     "nl": "EUR",
 }
+
+
+def public_url(url):
+    """Remove provider attribution containing the app ID before checkpointing."""
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return ""
+    if parts.scheme not in ("https", "http") or not parts.netloc:
+        return ""
+    # Preserve the encoding of unrelated redirect parameters.
+    query = "&".join(
+        pair
+        for pair in parts.query.split("&")
+        if unquote_plus(pair.partition("=")[0]).casefold()
+        not in {"utm_source", "app_id", "app_key"}
+    )
+    return parts._replace(query=query).geturl()
 
 
 def canonical(url):
@@ -86,7 +104,7 @@ def parse_ad(ad, country):
         title=ad["title"],
         company=(ad.get("company") or {}).get("display_name") or "Unknown",
         location=(ad.get("location") or {}).get("display_name") or "Unknown",
-        url=ad.get("redirect_url") or "",
+        url=public_url(ad.get("redirect_url") or ""),
         description=(ad.get("description") or "")[:3000],
         age_days=age,
         currency=UNITS[country],

@@ -9,6 +9,7 @@ The demo includes 124 relevant ads for Data Analyst in Bangalore. 75.00% disclos
 - **High · 109 ads** — 109 of 124 ads mention Python.
 - **High · 97 ads** — 97 of 124 ads mention SQL.
 - **High · 85 ads** — 85 of 124 ads mention Excel.
+- **Medium · 42 ads** — “Data Analyst” was a top planned title, matching 42 of 124 ads.
 
 ## Recommendations
 
@@ -18,12 +19,13 @@ The demo includes 124 relevant ads for Data Analyst in Bangalore. 75.00% disclos
 
 ## Hiring outlook
 
-**Competitive** — 34 of 124 ads opened this week. Lead with clear pay and the most requested skills.
+**Competitive** — 34 of 124 dated ads were posted within seven days across 29 named employers. The mix of posting dates and employers gives no clear signal of unusually high or low competition.
 
 ## Run notes
 
 - Synthetic offline demo. These are illustrative figures.
 - 129 raw, 124 unique relevant, 124 analysed in 3 batches.
 - Pay disclosed by 93/124 (75.00%). 93 comparable. Annual factors: 2,080 hours, 260 days, 52 weeks or 12 months.
+- Each ad counts once toward the longest matching title phrase. Ties follow plan order.
 - 0 search expansions. Outlook reflects posting activity only. Candidate supply is unobserved.
 - Round 1 with Data Analyst, Data Analytics Specialist, BI Analyst in Bangalore, 20 km, 30 days.

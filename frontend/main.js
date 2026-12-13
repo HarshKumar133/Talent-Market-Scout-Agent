@@ -46,7 +46,15 @@ const textBrief = (ext) =>
     : ui.active.state.brief_markdown;
 
 function runs() {
-  return `<h3>Scout runs</h3>${[...history, ...samples].map((r, i) => `<button class="runrow" data-run="${i}"><b>${esc(r.state.raw_request)}</b><small>${i >= history.length ? (i === history.length ? "Clear sample" : "Ambiguous sample") : r.state.mode}</small>${tag(r.status)}${icon("ChevronRight")}</button>`).join("")}
+  function sampleLabel(r, index) {
+    if (index < history.length) return r.state.mode;
+    if (r.state.mode === "live")
+      return "Adzuna · " + r.node_trace[0].timestamp.slice(0, 10);
+    return Object.keys(r.state.clarifying_questions).length
+      ? "Ambiguous demo"
+      : "Clear demo";
+  }
+  return `<h3>Scout runs</h3>${[...history, ...samples].map((r, i) => `<button class="runrow" data-run="${i}"><b>${esc(r.state.raw_request)}</b><small>${esc(sampleLabel(r, i))}</small>${tag(r.status)}${icon("ChevronRight")}</button>`).join("")}
 <h4>Execution trace</h4>${(ui.active?.node_trace || []).map((t) => `<div class="event"><code>${t.node}</code><span>${t.status}</span><code>${t.count}</code><time>${t.timestamp.slice(11, 19)} UTC</time></div>`).join("")}`;
 }
 function brief(s) {
@@ -78,7 +86,10 @@ function evidence(s) {
     rows
       .map((r) => {
         const url = r.url || sources.get(r.id) || "";
-        const title = esc(r.employer) + " · " + esc(r.id);
+        const title = [r.title, r.employer, r.location, r.id]
+          .filter(Boolean)
+          .map(esc)
+          .join(" · ");
         const source =
           s.mode === "live" && /^https?:\/\//.test(url)
             ? '<a class="source" href="' +
@@ -119,8 +130,8 @@ function analytics(s) {
       )
       .join("")}</div>`;
   return `<h3>Market analytics</h3><p>${m.count} ads · ${m.disclosed} disclosed pay (${m.disclosure_pct.toFixed(2)}%) · ${m.paid} comparable · ${monthly ? "Monthly equivalent" : "Annual pay"}</p>
-<div class="metrics">${["p25", "p50", "p75"].map((k, i) => `<div>${["P25", "Median", "P75"][i]}<code>${money(m, k, div)}</code></div>`).join("")}</div>
-<div class="stats">${list("Skills", m.skills)}<div>${list("Recency", m.recency)}${list("Employers", m.employers)}</div></div>${evidence(s)}`;
+${m.percentiles.p50 == null ? `<p>Salary percentiles need at least ${m.pay_required} comparable ads.</p>` : `<div class="metrics">${["p25", "p50", "p75"].map((k, i) => `<div>${["P25", "Median", "P75"][i]}<code>${money(m, k, div)}</code></div>`).join("")}</div>`}
+<div class="stats"><div>${list("Skills", m.skills)}${list("Matching titles", m.title_counts || {})}</div><div>${list("Recency", m.recency)}${list("Employers", m.employers)}</div></div>${evidence(s)}`;
 }
 function panel() {
   const s = ui.active?.state || {};
@@ -375,7 +386,7 @@ $("#repo").onclick = async () => {
   else $("dialog").showModal();
 };
 render();
-Promise.all([api("samples"), api(prefPath)])
+Promise.all([api("samples?include_live=true"), api(prefPath)])
   .then(([items, p]) => {
     samples = items;
     pref = p;

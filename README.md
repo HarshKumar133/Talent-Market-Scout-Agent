@@ -30,11 +30,29 @@ the configured providers. Enter uses the mode in the header. Settings can disabl
 plan approval or change batch size. Memory saves defaults per browser profile
 for the lifetime of the server process. Runs keeps the last 15 runs in the current tab.
 
-The two bundled examples are **synthetic**. Use them to check routing and arithmetic,
+The two offline examples are **synthetic**. Use them to check routing and arithmetic,
 never as market estimates. [Bangalore](samples/01_clear_data_analyst_bangalore/brief.md)
 skips both pauses. [Texas](samples/02_ambiguous_engineer_texas/brief.md) records both
 pauses and the [answers](samples/02_ambiguous_engineer_texas/clarification_qa.json).
 Each trace contains the query history, per-ad evidence and merged statistics.
+
+### Live samples from 13 December 2026
+
+Open **Runs** to inspect these saved Adzuna searches without sending another
+request. Each includes the Gemini-assisted brief, source links, posting-level
+evidence, queries and validation history. Both searches expanded to 100 km and
+90 days. Both missed the target of 100 ads, so confidence is low. The traces
+retain the initial synthesis warning and the successful retry on the same ads.
+
+| Search | Ads analysed | Comparable pay | Result |
+| --- | ---: | ---: | --- |
+| [Data Analyst, Bangalore](samples/live_bangalore/brief.md) · [evidence](samples/live_bangalore/trace.json) | 39 | 4 | Band withheld |
+| [Software Engineer, Austin](samples/live_austin/brief.md) · [clarification](samples/live_austin/clarification_qa.json) · [evidence](samples/live_austin/trace.json) | 47 | 19 | USD 149,650–174,800 annual middle 50% |
+
+The Austin sample includes a provider-reported USD 20,800 annual figure. The
+brief flags values beyond 1.5 interquartile ranges from either quartile and
+retains them. These snapshots describe the returned ads, including nearby
+locations and a range of seniorities. Source links may expire.
 
 ## CLI
 
@@ -94,7 +112,9 @@ so keys on the same project share the same limits.
 
 - Intake preserves the original request. Clear requests skip clarification. A broad
   occupation or geography triggers a single question round. Vague replies get
-  documented defaults. The plan defaults to 30 days, 20 km and 100 ads.
+  documented defaults for missing fields. An unrecognised location requires a
+  supported replacement before any job search. The plan defaults to 30 days,
+  20 km and 100 ads.
 - Each round allows up to six tool calls, 50 ads per page. Timeouts, 429 and 5xx
   responses get at most two transport retries with 0.5 and 1 second delays.
   Titles must contain the terms of a planned variant. Deduplication uses source ID,
@@ -104,13 +124,20 @@ so keys on the same project share the same limits.
   The model sees bounded snippets. Evidence stores a set of canonical skills per ad.
   Postgres, JS and K8s merge into PostgreSQL, JavaScript and Kubernetes.
 - Numeric Adzuna pay is treated as annual when flagged as unpredicted. Explicit
-  text can supply pay when those fields are absent or predicted. Use range
+  pay in the ad description or title can supply pay when fields are absent or
+  predicted. Scout recognises ₹, Rs, INR, Indian digit grouping, K, lakh/lac,
+  LPA, crore/Cr, p.a. and p.m. One lakh is 100,000 and one crore is 10,000,000.
+  LPA implies annual pay. CTC with lakh/crore units or a six-digit INR figure
+  is treated as annual total compensation and may include variable pay. Use range
   midpoints, 2,080 hours, 260 days, 52 weeks or 12 months per year. Convert by
   target rate divided by source rate. Demo FX values are illustrative constants.
   Without a reliable period or conversion, exclude the figure from percentiles.
   Disclosure uses all detected disclosures divided by all unique relevant ads.
   The brief reports numerator and denominator. Analytics also shows usable count.
-  Interpolate sorted values at index `(n - 1) × percentile / 100`.
+  Withhold all percentiles and the pay band until at least **10 distinct ads**
+  and **10% of the analysed sample** have comparable pay. This heuristic limits
+  sensitivity to individual salaries and sparse disclosure. It cannot remove
+  selection bias. Interpolate sorted values at index `(n - 1) × percentile / 100`.
 - Demand consistency is the share of dated ads. Skill consistency is the share
   mentioning that skill. Pay consistency is the smaller of comparable coverage
   and `1 / (1 + IQR / median)`, so wide dispersion reduces confidence.
@@ -123,10 +150,23 @@ so keys on the same project share the same limits.
 
 Apply the strongest tier satisfying both columns. The cutoffs keep small samples
 and isolated mentions from driving confident recommendations. They are heuristics.
-The outlook is Competitive with an uncertainty note below 15 ads or below target.
-Otherwise at least 50 ads and 40% of the sample posted within seven days means
-Hard to fill. Below 15% recent with at least 80% dated means Favourable. Other
-cases are Competitive. No candidate supply data enters this proxy.
+Each deduplicated ad votes for the longest complete planned title phrase it
+contains after normalising case and punctuation. Ties follow plan order. With
+zero matches, the requested title is marked provisional. Search terms influence
+these counts, so compare the alternatives in Analytics before deciding.
+
+Outlook uses posting activity as a proxy for competition. Treat **Competitive**
+as uncertain below the search target or 15 ads, below 80% dated ads, below five
+named employers or with a search window under 14 days. Otherwise compare the
+share of dated ads aged 0–7 days with an even flow over the search window
+(`8 / days`, since age zero is included).
+
+- **Hard to fill** requires at least 50 recent ads from five or more named
+  employers, at least 40% recent and at least 1.5 times that even-flow share.
+- **Favourable** requires a recent share below both 15% and 0.6 times the
+  even-flow share.
+- **Competitive** covers other combinations. Date-sorted results can favour
+  recent ads. The search measures neither available candidates nor time to fill.
 
 ## HTTP and deployment
 
@@ -143,7 +183,7 @@ POST to `/api/runs/{thread_id}/resume` with
 `/resume` for its state, brief and trace. An optional UUID ticket on the POST
 enables temporary reads at `/api/progress/{ticket}`. GET and PUT
 `/api/preferences/{user_id}` manage currency, salary_period and work_mode.
-GET `/api/samples` reads saved examples.
+GET `/api/samples` reads the two demos. Add `?include_live=true` to include the saved Adzuna searches.
 
 ```sh
 docker build -t talent-scout:local .
@@ -191,7 +231,9 @@ fonts with their licences. Icons are from Lucide.
 
 Coverage depends on Adzuna, title wording and search filters. The supported markets
 are US, India, UK, Canada, Australia, France, Germany and the Netherlands. The
-offline parser defaults unfamiliar locations to the US. Verify country at approval.
+offline parser recognises common cities and regions. Include a supported country
+for unfamiliar cities. Unsupported or conflicting markets pause for correction.
+The city list is not a geocoder, so verify ambiguous place names at approval.
 The fixtures illustrate two technical profiles and do not model other occupations.
 Location expansion can mix distinct markets. Missing and predicted salaries,
 snippet truncation, atypical pay notation, skill ambiguity and collapsed duplicate

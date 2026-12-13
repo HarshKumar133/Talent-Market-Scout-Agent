@@ -1,59 +1,59 @@
 {
-  "thread_id": "6fde68b5-0429-4806-86c0-d36fba966141",
+  "thread_id": "89f05a68-db31-4c8b-a336-11bfd4a03959",
   "node_trace": [
     {
       "node": "intake",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.812442+00:00",
+      "timestamp": "2026-12-13T16:09:27.370648+00:00",
       "count": 0
     },
     {
       "node": "plan_search",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.813195+00:00",
+      "timestamp": "2026-12-13T16:09:27.371175+00:00",
       "count": 3
     },
     {
       "node": "fetch_postings",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.815492+00:00",
+      "timestamp": "2026-12-13T16:09:27.373077+00:00",
       "count": 124
     },
     {
       "node": "dispatch_batches",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.816448+00:00",
+      "timestamp": "2026-12-13T16:09:27.373404+00:00",
       "count": 3
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.819262+00:00",
+      "timestamp": "2026-12-13T16:09:27.376728+00:00",
       "count": 48
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.820334+00:00",
+      "timestamp": "2026-12-13T16:09:27.377847+00:00",
       "count": 48
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.820948+00:00",
+      "timestamp": "2026-12-13T16:09:27.378467+00:00",
       "count": 28
     },
     {
       "node": "merge_analyses",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.821429+00:00",
+      "timestamp": "2026-12-13T16:09:27.379227+00:00",
       "count": 124
     },
     {
       "node": "write_brief",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.821768+00:00",
-      "count": 5
+      "timestamp": "2026-12-13T16:09:27.379583+00:00",
+      "count": 6
     }
   ],
   "search_history": [
@@ -104,6 +104,14 @@
     "disclosed": 93,
     "disclosure_pct": 75.0,
     "paid": 93,
+    "pay_required": 13,
+    "employer_count": 42,
+    "recent_employers": 29,
+    "title_counts": {
+      "Data Analyst": 42,
+      "Data Analytics Specialist": 41,
+      "BI Analyst": 41
+    },
     "percentiles": {
       "p10": 593352.0,
       "p25": 683880.0,
@@ -116,6 +124,7 @@
   "evidence": [
     {
       "id": "demo-0",
+      "title": "Data Analyst",
       "employer": "Northstar Labs",
       "age_days": 0,
       "skills": [
@@ -132,6 +141,7 @@
     },
     {
       "id": "demo-1",
+      "title": "Data Analytics Specialist",
       "employer": "Northstar Labs",
       "age_days": 7,
       "skills": [
@@ -147,6 +157,7 @@
     },
     {
       "id": "demo-2",
+      "title": "BI Analyst",
       "employer": "Northstar Labs",
       "age_days": 14,
       "skills": [
@@ -161,6 +172,7 @@
     },
     {
       "id": "demo-3",
+      "title": "Data Analyst",
       "employer": "Fieldwork Labs",
       "age_days": 21,
       "skills": [
@@ -174,6 +186,7 @@
     },
     {
       "id": "demo-4",
+      "title": "Data Analytics Specialist",
       "employer": "Fieldwork Labs",
       "age_days": 28,
       "skills": [
@@ -187,6 +200,7 @@
     },
     {
       "id": "demo-5",
+      "title": "BI Analyst",
       "employer": "Fieldwork Labs",
       "age_days": 5,
       "skills": [
@@ -200,6 +214,7 @@
     },
     {
       "id": "demo-6",
+      "title": "Data Analyst",
       "employer": "Arcwell Labs",
       "age_days": 12,
       "skills": [
@@ -213,6 +228,7 @@
     },
     {
       "id": "demo-7",
+      "title": "Data Analytics Specialist",
       "employer": "Arcwell Labs",
       "age_days": 19,
       "skills": [
@@ -227,6 +243,7 @@
     },
     {
       "id": "demo-8",
+      "title": "BI Analyst",
       "employer": "Arcwell Labs",
       "age_days": 26,
       "skills": [
@@ -242,6 +259,7 @@
     },
     {
       "id": "demo-9",
+      "title": "Data Analyst",
       "employer": "Meridian Labs",
       "age_days": 3,
       "skills": [
@@ -257,6 +275,7 @@
     },
     {
       "id": "demo-10",
+      "title": "Data Analytics Specialist",
       "employer": "Meridian Labs",
       "age_days": 10,
       "skills": [
@@ -271,6 +290,7 @@
     },
     {
       "id": "demo-11",
+      "title": "BI Analyst",
       "employer": "Meridian Labs",
       "age_days": 17,
       "skills": [
@@ -284,6 +304,7 @@
     },
     {
       "id": "demo-12",
+      "title": "Data Analyst",
       "employer": "Harbour Labs",
       "age_days": 24,
       "skills": [
@@ -296,6 +317,7 @@
     },
     {
       "id": "demo-13",
+      "title": "Data Analytics Specialist",
       "employer": "Harbour Labs",
       "age_days": 1,
       "skills": [
@@ -309,6 +331,7 @@
     },
     {
       "id": "demo-14",
+      "title": "BI Analyst",
       "employer": "Harbour Labs",
       "age_days": 8,
       "skills": [
@@ -323,6 +346,7 @@
     },
     {
       "id": "demo-15",
+      "title": "Data Analyst",
       "employer": "Alpine Labs",
       "age_days": 15,
       "skills": [
@@ -338,6 +362,7 @@
     },
     {
       "id": "demo-16",
+      "title": "Data Analytics Specialist",
       "employer": "Alpine Labs",
       "age_days": 22,
       "skills": [
@@ -353,6 +378,7 @@
     },
     {
       "id": "demo-17",
+      "title": "BI Analyst",
       "employer": "Alpine Labs",
       "age_days": 29,
       "skills": [
@@ -367,6 +393,7 @@
     },
     {
       "id": "demo-18",
+      "title": "Data Analyst",
       "employer": "Linden Labs",
       "age_days": 6,
       "skills": [
@@ -381,6 +408,7 @@
     },
     {
       "id": "demo-19",
+      "title": "Data Analytics Specialist",
       "employer": "Linden Labs",
       "age_days": 13,
       "skills": [
@@ -394,6 +422,7 @@
     },
     {
       "id": "demo-20",
+      "title": "BI Analyst",
       "employer": "Linden Labs",
       "age_days": 20,
       "skills": [
@@ -406,6 +435,7 @@
     },
     {
       "id": "demo-21",
+      "title": "Data Analyst",
       "employer": "Juniper Labs",
       "age_days": 27,
       "skills": [
@@ -419,6 +449,7 @@
     },
     {
       "id": "demo-22",
+      "title": "Data Analytics Specialist",
       "employer": "Juniper Labs",
       "age_days": 4,
       "skills": [
@@ -434,6 +465,7 @@
     },
     {
       "id": "demo-23",
+      "title": "BI Analyst",
       "employer": "Juniper Labs",
       "age_days": 11,
       "skills": [
@@ -449,6 +481,7 @@
     },
     {
       "id": "demo-24",
+      "title": "Data Analyst",
       "employer": "Cedar Labs",
       "age_days": 18,
       "skills": [
@@ -464,6 +497,7 @@
     },
     {
       "id": "demo-25",
+      "title": "Data Analytics Specialist",
       "employer": "Cedar Labs",
       "age_days": 25,
       "skills": [
@@ -478,6 +512,7 @@
     },
     {
       "id": "demo-26",
+      "title": "BI Analyst",
       "employer": "Cedar Labs",
       "age_days": 2,
       "skills": [
@@ -491,6 +526,7 @@
     },
     {
       "id": "demo-27",
+      "title": "Data Analyst",
       "employer": "Beacon Labs",
       "age_days": 9,
       "skills": [
@@ -504,6 +540,7 @@
     },
     {
       "id": "demo-28",
+      "title": "Data Analytics Specialist",
       "employer": "Beacon Labs",
       "age_days": 16,
       "skills": [
@@ -516,6 +553,7 @@
     },
     {
       "id": "demo-29",
+      "title": "BI Analyst",
       "employer": "Beacon Labs",
       "age_days": 23,
       "skills": [
@@ -529,6 +567,7 @@
     },
     {
       "id": "demo-30",
+      "title": "Data Analyst",
       "employer": "Orchard Labs",
       "age_days": 0,
       "skills": [
@@ -543,6 +582,7 @@
     },
     {
       "id": "demo-31",
+      "title": "Data Analytics Specialist",
       "employer": "Orchard Labs",
       "age_days": 7,
       "skills": [
@@ -558,6 +598,7 @@
     },
     {
       "id": "demo-32",
+      "title": "BI Analyst",
       "employer": "Orchard Labs",
       "age_days": 14,
       "skills": [
@@ -573,6 +614,7 @@
     },
     {
       "id": "demo-33",
+      "title": "Data Analyst",
       "employer": "Pine Labs",
       "age_days": 21,
       "skills": [
@@ -587,6 +629,7 @@
     },
     {
       "id": "demo-34",
+      "title": "Data Analytics Specialist",
       "employer": "Pine Labs",
       "age_days": 28,
       "skills": [
@@ -600,6 +643,7 @@
     },
     {
       "id": "demo-35",
+      "title": "BI Analyst",
       "employer": "Pine Labs",
       "age_days": 5,
       "skills": [
@@ -612,6 +656,7 @@
     },
     {
       "id": "demo-36",
+      "title": "Data Analyst",
       "employer": "Everest Labs",
       "age_days": 12,
       "skills": [
@@ -625,6 +670,7 @@
     },
     {
       "id": "demo-37",
+      "title": "Data Analytics Specialist",
       "employer": "Everest Labs",
       "age_days": 19,
       "skills": [
@@ -639,6 +685,7 @@
     },
     {
       "id": "demo-38",
+      "title": "BI Analyst",
       "employer": "Everest Labs",
       "age_days": 26,
       "skills": [
@@ -654,6 +701,7 @@
     },
     {
       "id": "demo-39",
+      "title": "Data Analyst",
       "employer": "Bluebird Labs",
       "age_days": 3,
       "skills": [
@@ -669,6 +717,7 @@
     },
     {
       "id": "demo-40",
+      "title": "Data Analytics Specialist",
       "employer": "Bluebird Labs",
       "age_days": 10,
       "skills": [
@@ -683,6 +732,7 @@
     },
     {
       "id": "demo-41",
+      "title": "BI Analyst",
       "employer": "Bluebird Labs",
       "age_days": 17,
       "skills": [
@@ -697,6 +747,7 @@
     },
     {
       "id": "demo-42",
+      "title": "Data Analyst",
       "employer": "Cove Labs",
       "age_days": 24,
       "skills": [
@@ -710,6 +761,7 @@
     },
     {
       "id": "demo-43",
+      "title": "Data Analytics Specialist",
       "employer": "Cove Labs",
       "age_days": 1,
       "skills": [
@@ -722,6 +774,7 @@
     },
     {
       "id": "demo-44",
+      "title": "BI Analyst",
       "employer": "Cove Labs",
       "age_days": 8,
       "skills": [
@@ -735,6 +788,7 @@
     },
     {
       "id": "demo-45",
+      "title": "Data Analyst",
       "employer": "Willow Labs",
       "age_days": 15,
       "skills": [
@@ -749,6 +803,7 @@
     },
     {
       "id": "demo-46",
+      "title": "Data Analytics Specialist",
       "employer": "Willow Labs",
       "age_days": 22,
       "skills": [
@@ -764,6 +819,7 @@
     },
     {
       "id": "demo-47",
+      "title": "BI Analyst",
       "employer": "Willow Labs",
       "age_days": 29,
       "skills": [
@@ -779,6 +835,7 @@
     },
     {
       "id": "demo-48",
+      "title": "Data Analyst",
       "employer": "Northstar Works",
       "age_days": 6,
       "skills": [
@@ -793,6 +850,7 @@
     },
     {
       "id": "demo-49",
+      "title": "Data Analytics Specialist",
       "employer": "Northstar Works",
       "age_days": 13,
       "skills": [
@@ -806,6 +864,7 @@
     },
     {
       "id": "demo-50",
+      "title": "BI Analyst",
       "employer": "Northstar Works",
       "age_days": 20,
       "skills": [
@@ -819,6 +878,7 @@
     },
     {
       "id": "demo-51",
+      "title": "Data Analyst",
       "employer": "Fieldwork Works",
       "age_days": 27,
       "skills": [
@@ -831,6 +891,7 @@
     },
     {
       "id": "demo-52",
+      "title": "Data Analytics Specialist",
       "employer": "Fieldwork Works",
       "age_days": 4,
       "skills": [
@@ -844,6 +905,7 @@
     },
     {
       "id": "demo-53",
+      "title": "BI Analyst",
       "employer": "Fieldwork Works",
       "age_days": 11,
       "skills": [
@@ -858,6 +920,7 @@
     },
     {
       "id": "demo-54",
+      "title": "Data Analyst",
       "employer": "Arcwell Works",
       "age_days": 18,
       "skills": [
@@ -874,6 +937,7 @@
     },
     {
       "id": "demo-55",
+      "title": "Data Analytics Specialist",
       "employer": "Arcwell Works",
       "age_days": 25,
       "skills": [
@@ -889,6 +953,7 @@
     },
     {
       "id": "demo-56",
+      "title": "BI Analyst",
       "employer": "Arcwell Works",
       "age_days": 2,
       "skills": [
@@ -903,6 +968,7 @@
     },
     {
       "id": "demo-57",
+      "title": "Data Analyst",
       "employer": "Meridian Works",
       "age_days": 9,
       "skills": [
@@ -916,6 +982,7 @@
     },
     {
       "id": "demo-58",
+      "title": "Data Analytics Specialist",
       "employer": "Meridian Works",
       "age_days": 16,
       "skills": [
@@ -928,6 +995,7 @@
     },
     {
       "id": "demo-59",
+      "title": "BI Analyst",
       "employer": "Meridian Works",
       "age_days": 23,
       "skills": [
@@ -941,6 +1009,7 @@
     },
     {
       "id": "demo-60",
+      "title": "Data Analyst",
       "employer": "Harbour Works",
       "age_days": 0,
       "skills": [
@@ -955,6 +1024,7 @@
     },
     {
       "id": "demo-61",
+      "title": "Data Analytics Specialist",
       "employer": "Harbour Works",
       "age_days": 7,
       "skills": [
@@ -970,6 +1040,7 @@
     },
     {
       "id": "demo-62",
+      "title": "BI Analyst",
       "employer": "Harbour Works",
       "age_days": 14,
       "skills": [
@@ -985,6 +1056,7 @@
     },
     {
       "id": "demo-63",
+      "title": "Data Analyst",
       "employer": "Alpine Works",
       "age_days": 21,
       "skills": [
@@ -1000,6 +1072,7 @@
     },
     {
       "id": "demo-64",
+      "title": "Data Analytics Specialist",
       "employer": "Alpine Works",
       "age_days": 28,
       "skills": [
@@ -1014,6 +1087,7 @@
     },
     {
       "id": "demo-65",
+      "title": "BI Analyst",
       "employer": "Alpine Works",
       "age_days": 5,
       "skills": [
@@ -1027,6 +1101,7 @@
     },
     {
       "id": "demo-66",
+      "title": "Data Analyst",
       "employer": "Linden Works",
       "age_days": 12,
       "skills": [
@@ -1039,6 +1114,7 @@
     },
     {
       "id": "demo-67",
+      "title": "Data Analytics Specialist",
       "employer": "Linden Works",
       "age_days": 19,
       "skills": [
@@ -1051,6 +1127,7 @@
     },
     {
       "id": "demo-68",
+      "title": "BI Analyst",
       "employer": "Linden Works",
       "age_days": 26,
       "skills": [
@@ -1065,6 +1142,7 @@
     },
     {
       "id": "demo-69",
+      "title": "Data Analyst",
       "employer": "Juniper Works",
       "age_days": 3,
       "skills": [
@@ -1080,6 +1158,7 @@
     },
     {
       "id": "demo-70",
+      "title": "Data Analytics Specialist",
       "employer": "Juniper Works",
       "age_days": 10,
       "skills": [
@@ -1095,6 +1174,7 @@
     },
     {
       "id": "demo-71",
+      "title": "BI Analyst",
       "employer": "Juniper Works",
       "age_days": 17,
       "skills": [
@@ -1109,6 +1189,7 @@
     },
     {
       "id": "demo-72",
+      "title": "Data Analyst",
       "employer": "Cedar Works",
       "age_days": 24,
       "skills": [
@@ -1123,6 +1204,7 @@
     },
     {
       "id": "demo-73",
+      "title": "Data Analytics Specialist",
       "employer": "Cedar Works",
       "age_days": 1,
       "skills": [
@@ -1136,6 +1218,7 @@
     },
     {
       "id": "demo-74",
+      "title": "BI Analyst",
       "employer": "Cedar Works",
       "age_days": 8,
       "skills": [
@@ -1148,6 +1231,7 @@
     },
     {
       "id": "demo-75",
+      "title": "Data Analyst",
       "employer": "Beacon Works",
       "age_days": 15,
       "skills": [
@@ -1161,6 +1245,7 @@
     },
     {
       "id": "demo-76",
+      "title": "Data Analytics Specialist",
       "employer": "Beacon Works",
       "age_days": 22,
       "skills": [
@@ -1175,6 +1260,7 @@
     },
     {
       "id": "demo-77",
+      "title": "BI Analyst",
       "employer": "Beacon Works",
       "age_days": 29,
       "skills": [
@@ -1191,6 +1277,7 @@
     },
     {
       "id": "demo-78",
+      "title": "Data Analyst",
       "employer": "Orchard Works",
       "age_days": 6,
       "skills": [
@@ -1206,6 +1293,7 @@
     },
     {
       "id": "demo-79",
+      "title": "Data Analytics Specialist",
       "employer": "Orchard Works",
       "age_days": 13,
       "skills": [
@@ -1220,6 +1308,7 @@
     },
     {
       "id": "demo-80",
+      "title": "BI Analyst",
       "employer": "Orchard Works",
       "age_days": 20,
       "skills": [
@@ -1233,6 +1322,7 @@
     },
     {
       "id": "demo-81",
+      "title": "Data Analyst",
       "employer": "Pine Works",
       "age_days": 27,
       "skills": [
@@ -1246,6 +1336,7 @@
     },
     {
       "id": "demo-82",
+      "title": "Data Analytics Specialist",
       "employer": "Pine Works",
       "age_days": 4,
       "skills": [
@@ -1259,6 +1350,7 @@
     },
     {
       "id": "demo-83",
+      "title": "BI Analyst",
       "employer": "Pine Works",
       "age_days": 11,
       "skills": [
@@ -1273,6 +1365,7 @@
     },
     {
       "id": "demo-84",
+      "title": "Data Analyst",
       "employer": "Everest Works",
       "age_days": 18,
       "skills": [
@@ -1287,6 +1380,7 @@
     },
     {
       "id": "demo-85",
+      "title": "Data Analytics Specialist",
       "employer": "Everest Works",
       "age_days": 25,
       "skills": [
@@ -1302,6 +1396,7 @@
     },
     {
       "id": "demo-86",
+      "title": "BI Analyst",
       "employer": "Everest Works",
       "age_days": 2,
       "skills": [
@@ -1317,6 +1412,7 @@
     },
     {
       "id": "demo-87",
+      "title": "Data Analyst",
       "employer": "Bluebird Works",
       "age_days": 9,
       "skills": [
@@ -1331,6 +1427,7 @@
     },
     {
       "id": "demo-88",
+      "title": "Data Analytics Specialist",
       "employer": "Bluebird Works",
       "age_days": 16,
       "skills": [
@@ -1344,6 +1441,7 @@
     },
     {
       "id": "demo-89",
+      "title": "BI Analyst",
       "employer": "Bluebird Works",
       "age_days": 23,
       "skills": [
@@ -1356,6 +1454,7 @@
     },
     {
       "id": "demo-90",
+      "title": "Data Analyst",
       "employer": "Cove Works",
       "age_days": 0,
       "skills": [
@@ -1369,6 +1468,7 @@
     },
     {
       "id": "demo-91",
+      "title": "Data Analytics Specialist",
       "employer": "Cove Works",
       "age_days": 7,
       "skills": [
@@ -1383,6 +1483,7 @@
     },
     {
       "id": "demo-92",
+      "title": "BI Analyst",
       "employer": "Cove Works",
       "age_days": 14,
       "skills": [
@@ -1398,6 +1499,7 @@
     },
     {
       "id": "demo-93",
+      "title": "Data Analyst",
       "employer": "Willow Works",
       "age_days": 21,
       "skills": [
@@ -1413,6 +1515,7 @@
     },
     {
       "id": "demo-94",
+      "title": "Data Analytics Specialist",
       "employer": "Willow Works",
       "age_days": 28,
       "skills": [
@@ -1427,6 +1530,7 @@
     },
     {
       "id": "demo-95",
+      "title": "BI Analyst",
       "employer": "Willow Works",
       "age_days": 5,
       "skills": [
@@ -1441,6 +1545,7 @@
     },
     {
       "id": "demo-96",
+      "title": "Data Analyst",
       "employer": "Northstar Partners",
       "age_days": 12,
       "skills": [
@@ -1454,6 +1559,7 @@
     },
     {
       "id": "demo-97",
+      "title": "Data Analytics Specialist",
       "employer": "Northstar Partners",
       "age_days": 19,
       "skills": [
@@ -1466,6 +1572,7 @@
     },
     {
       "id": "demo-98",
+      "title": "BI Analyst",
       "employer": "Northstar Partners",
       "age_days": 26,
       "skills": [
@@ -1479,6 +1586,7 @@
     },
     {
       "id": "demo-99",
+      "title": "Data Analyst",
       "employer": "Fieldwork Partners",
       "age_days": 3,
       "skills": [
@@ -1494,6 +1602,7 @@
     },
     {
       "id": "demo-100",
+      "title": "Data Analytics Specialist",
       "employer": "Fieldwork Partners",
       "age_days": 10,
       "skills": [
@@ -1510,6 +1619,7 @@
     },
     {
       "id": "demo-101",
+      "title": "BI Analyst",
       "employer": "Fieldwork Partners",
       "age_days": 17,
       "skills": [
@@ -1525,6 +1635,7 @@
     },
     {
       "id": "demo-102",
+      "title": "Data Analyst",
       "employer": "Arcwell Partners",
       "age_days": 24,
       "skills": [
@@ -1539,6 +1650,7 @@
     },
     {
       "id": "demo-103",
+      "title": "Data Analytics Specialist",
       "employer": "Arcwell Partners",
       "age_days": 1,
       "skills": [
@@ -1552,6 +1664,7 @@
     },
     {
       "id": "demo-104",
+      "title": "BI Analyst",
       "employer": "Arcwell Partners",
       "age_days": 8,
       "skills": [
@@ -1565,6 +1678,7 @@
     },
     {
       "id": "demo-105",
+      "title": "Data Analyst",
       "employer": "Meridian Partners",
       "age_days": 15,
       "skills": [
@@ -1578,6 +1692,7 @@
     },
     {
       "id": "demo-106",
+      "title": "Data Analytics Specialist",
       "employer": "Meridian Partners",
       "age_days": 22,
       "skills": [
@@ -1591,6 +1706,7 @@
     },
     {
       "id": "demo-107",
+      "title": "BI Analyst",
       "employer": "Meridian Partners",
       "age_days": 29,
       "skills": [
@@ -1605,6 +1721,7 @@
     },
     {
       "id": "demo-108",
+      "title": "Data Analyst",
       "employer": "Harbour Partners",
       "age_days": 6,
       "skills": [
@@ -1620,6 +1737,7 @@
     },
     {
       "id": "demo-109",
+      "title": "Data Analytics Specialist",
       "employer": "Harbour Partners",
       "age_days": 13,
       "skills": [
@@ -1635,6 +1753,7 @@
     },
     {
       "id": "demo-110",
+      "title": "BI Analyst",
       "employer": "Harbour Partners",
       "age_days": 20,
       "skills": [
@@ -1649,6 +1768,7 @@
     },
     {
       "id": "demo-111",
+      "title": "Data Analyst",
       "employer": "Alpine Partners",
       "age_days": 27,
       "skills": [
@@ -1662,6 +1782,7 @@
     },
     {
       "id": "demo-112",
+      "title": "Data Analytics Specialist",
       "employer": "Alpine Partners",
       "age_days": 4,
       "skills": [
@@ -1674,6 +1795,7 @@
     },
     {
       "id": "demo-113",
+      "title": "BI Analyst",
       "employer": "Alpine Partners",
       "age_days": 11,
       "skills": [
@@ -1687,6 +1809,7 @@
     },
     {
       "id": "demo-114",
+      "title": "Data Analyst",
       "employer": "Linden Partners",
       "age_days": 18,
       "skills": [
@@ -1701,6 +1824,7 @@
     },
     {
       "id": "demo-115",
+      "title": "Data Analytics Specialist",
       "employer": "Linden Partners",
       "age_days": 25,
       "skills": [
@@ -1716,6 +1840,7 @@
     },
     {
       "id": "demo-116",
+      "title": "BI Analyst",
       "employer": "Linden Partners",
       "age_days": 2,
       "skills": [
@@ -1731,6 +1856,7 @@
     },
     {
       "id": "demo-117",
+      "title": "Data Analyst",
       "employer": "Juniper Partners",
       "age_days": 9,
       "skills": [
@@ -1745,6 +1871,7 @@
     },
     {
       "id": "demo-118",
+      "title": "Data Analytics Specialist",
       "employer": "Juniper Partners",
       "age_days": 16,
       "skills": [
@@ -1759,6 +1886,7 @@
     },
     {
       "id": "demo-119",
+      "title": "BI Analyst",
       "employer": "Juniper Partners",
       "age_days": 23,
       "skills": [
@@ -1772,6 +1900,7 @@
     },
     {
       "id": "demo-120",
+      "title": "Data Analyst",
       "employer": "Cedar Partners",
       "age_days": 0,
       "skills": [
@@ -1784,6 +1913,7 @@
     },
     {
       "id": "demo-121",
+      "title": "Data Analytics Specialist",
       "employer": "Cedar Partners",
       "age_days": 7,
       "skills": [
@@ -1797,6 +1927,7 @@
     },
     {
       "id": "demo-122",
+      "title": "BI Analyst",
       "employer": "Cedar Partners",
       "age_days": 14,
       "skills": [
@@ -1812,6 +1943,7 @@
     },
     {
       "id": "demo-123",
+      "title": "Data Analyst",
       "employer": "Beacon Partners",
       "age_days": 21,
       "skills": [

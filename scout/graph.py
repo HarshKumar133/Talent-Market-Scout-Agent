@@ -12,6 +12,7 @@ from langgraph.store.memory import InMemoryStore
 from langgraph.types import Command, Send, interrupt
 
 from . import analysis, brief, jobs, planning, schema
+from .markets import LOCATION_HELP, country, multiple
 from .models import live_models
 from .schema import Request, Resume, ScoutState, SearchPlan
 
@@ -80,6 +81,9 @@ def build_graph(store, checkpointer, model_factory, demo_provider):
             search_plan=plan,
             role=plan.title_variants[0],
             country=plan.country,
+            currency=s["currency"]
+            if s["currency_explicit"]
+            else jobs.UNITS[plan.country],
             location=plan.location,
             plan_approved=True,
             node_trace=trace("approve_plan", plan.target_postings),
@@ -154,7 +158,7 @@ def build_graph(store, checkpointer, model_factory, demo_provider):
 
     def merge_analyses(s):
         batches = s["batch_analyses"]
-        stats = analysis.merge(batches, s["currency"])
+        stats = analysis.merge(batches, s["currency"], s["search_plan"].title_variants)
         warnings = s["api_warnings"] + [w for b in batches for w in b.warnings]
         if stats.paid < stats.disclosed:
             warnings.append(
@@ -305,10 +309,17 @@ class Scout:
                     or set(data.answers) - set(pause["questions"])
                 ):
                     raise ValueError("Provide answers for the current questions.")
+                planning.clarify(
+                    current["state"], data.answers
+                )  # Validate before consuming the pause.
                 value = data.answers
             else:
                 if data.plan is None or data.answers is not None:
                     raise ValueError("Provide an approved search plan.")
+                if country(data.plan.location) != data.plan.country or multiple(
+                    data.plan.location
+                ):
+                    raise ValueError(LOCATION_HELP)
                 value = data.plan.model_dump()
             self.graph.invoke(
                 Command(

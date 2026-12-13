@@ -1,6 +1,7 @@
 import re
 
 from .jobs import UNITS
+from .markets import LOCATION_HELP, broad, country, multiple
 from .models import structured
 from .schema import Intake, Preferences, SearchPlan
 
@@ -21,21 +22,6 @@ GENERIC = {
     "a person",
     "something",
     "anyone",
-}
-BROAD = {
-    "",
-    "texas",
-    "california",
-    "florida",
-    "new york state",
-    "india",
-    "usa",
-    "us",
-    "uk",
-    "canada",
-    "remote",
-    "anywhere",
-    "unknown",
 }
 VAGUE = {
     "",
@@ -84,19 +70,44 @@ TITLES = {
 }
 
 
-def country(location):
-    for key, pattern in {
-        "in": "bangalore|bengaluru|india|hyderabad|mumbai|delhi|gurugram|chennai|pune|noida|kolkata|gurgaon",
-        "gb": "uk|london|manchester|england|britain",
-        "ca": "canada|toronto|vancouver|montreal",
-        "au": "sydney|australia|melbourne",
-        "de": "berlin|germany|munich",
-        "fr": "france|paris",
-        "nl": "amsterdam|netherlands",
-    }.items():
-        if re.search(r"\b(" + pattern + r")\b", location, re.I):
-            return key
-    return "us"
+def ambiguous_role(role):
+    text = re.sub(
+        r"^(?:(?:an?|senior|junior|sr|jr|lead|principal|staff|experienced|entry.level|mid.level)\.?\s+)+",
+        "",
+        role.casefold(),
+    ).strip(" .?!")
+    return (
+        text
+        in GENERIC
+        | VAGUE
+        | {
+            "sales",
+            "marketing",
+            "tech",
+            "it",
+            "data",
+            "finance",
+            "hr",
+            "consultant",
+            "associate",
+            "executive",
+            "intern",
+            "professional",
+            "tech role",
+            "remote",
+            "employee",
+            "worker",
+            "person",
+            "candidate",
+            "engineers",
+            "analysts",
+            "developers",
+            "managers",
+            "designers",
+        }
+        or not any(c.isalpha() for c in text)
+        or bool(re.search(r"\bor\b| (?:and|/) |^(?:someone|somebody|anyone)\b", text))
+    )
 
 
 def parse(text, models, warnings):
@@ -104,15 +115,13 @@ def parse(text, models, warnings):
         structured(
             models,
             Intake,
-            "Extract the requested role and location as given, missing fields as empty strings. Do not guess a specialty or city. Separate seniority, country, work mode and requested currency. Use null when unspecified.",
+            "Extract the requested role and location as given, missing fields as empty strings. Keep every explicit country and region in location, even if unsupported. Do not guess a specialty or city. Separate seniority, country, work mode and requested currency. Use null when unspecified.",
             text,
             warnings,
         )
         if models
         else None
     )
-    if result:
-        return result
     fields = []
     for pattern in (
         "senior|junior|lead|principal|entry.level|mid.level|staff",
@@ -124,7 +133,7 @@ def parse(text, models, warnings):
         if match:
             text = text[: match.start()] + text[match.end() :]
     text = re.sub(
-        r"^(?:we need|i need|looking for|hire|hiring|find)\s+(?:an? )?",
+        r"^(?:(?:we(?: are|\'re)?|i(?: am|\'m)?)\s+)?(?:need|want|looking for|hire|hiring|find|recruit)(?: to hire)?\s+(?:an? )?",
         "",
         text.strip(),
         flags=re.I,
@@ -134,6 +143,28 @@ def parse(text, models, warnings):
         for x in re.split(r",|\s+in\s+|\s+at\s+", text, flags=re.I)
         if x.strip(" -()")
     ]
+    if result:
+        # Preserve explicit qualifiers if a model drops an unsupported country,
+        # or fills a broad input with an invented specialty or city.
+        location = ", ".join(parts[1:])
+        if location and (
+            not country(location)
+            or broad(location)
+            or country(location) != country(result.location)
+        ):
+            result.location = location
+        if parts and ambiguous_role(parts[0]):
+            result.role = parts[0]
+        # Models sometimes supply a default currency even when none was requested.
+        if fields[2]:
+            result.currency = fields[2].upper()
+        elif not re.search(
+            r"[$₹£€]|\b(?:dollars?|rupees?|pounds?|euros?)\b", text, re.I
+        ):
+            result.currency = None
+        return result
+    if parts and country(parts[0]):
+        parts.insert(0, "")
     return Intake(
         role=parts[0] if parts else "",
         location=", ".join(parts[1:]),
@@ -151,25 +182,28 @@ def intake(s, store, models):
     parsed = parse(s["raw_request"], models, warnings)
     role, location = parsed.role[:120].strip(), parsed.location[:120].strip()
     questions = {}
-    if role.lower() in GENERIC | VAGUE or not any(c.isalpha() for c in role):
+    if ambiguous_role(role):
         questions["role"] = (
             f"Which specific role should we search for{', such as Software Engineer or Civil Engineer' if role.lower() == 'engineer' else ''}?"
         )
-    if location.lower().split(",")[0] in BROAD | VAGUE or not any(
-        c.isalpha() for c in location
-    ):
+    code = country(location)
+    if not code:
         questions["location"] = (
-            f"Which city in {location}, or the whole region?"
+            f"Could not match {location} to a supported market. {LOCATION_HELP}"
             if location
-            else "Which city and country should we search?"
+            else LOCATION_HELP
         )
-    code = parsed.country or country(location)
+    elif multiple(location):
+        questions["location"] = "Which single city and country should we search?"
+    elif broad(location):
+        questions["location"] = f"Which city in {location}, or the whole region?"
     return dict(
         role=role,
         location=location,
         country=code,
         preferences=pref,
-        currency=parsed.currency or pref.currency or UNITS[code],
+        currency=parsed.currency or pref.currency or UNITS.get(code),
+        currency_explicit=bool(parsed.currency or pref.currency),
         work_mode=parsed.work_mode or pref.work_mode,
         seniority=parsed.seniority,
         clarifying_questions=questions,
@@ -192,9 +226,11 @@ def clarify(s, answers):
         answer = answers.get(key, "").strip()[:120]
         if (
             answer.lower() in VAGUE
-            or answer.lower() in GENERIC
+            or (key == "role" and ambiguous_role(answer))
             or not any(c.isalpha() for c in answer)
         ):
+            if key == "location" and s["location"] and not s["country"]:
+                raise ValueError(LOCATION_HELP)
             answer = (
                 "Software Engineer"
                 if key == "role"
@@ -217,10 +253,10 @@ def clarify(s, answers):
         changes[key] = answer
     if "location" in changes:
         code = country(changes["location"])
+        if not code or multiple(changes["location"]):
+            raise ValueError(LOCATION_HELP)
         changes["country"] = code
-        if not s["preferences"].currency and not re.search(
-            r"\b(USD|INR|GBP|CAD|AUD|EUR)\b", s["raw_request"], re.I
-        ):
+        if not s["currency_explicit"]:
             changes["currency"] = UNITS[code]
     return dict(**changes, is_clear=True, clarifying_answers=answers, assumptions=notes)
 

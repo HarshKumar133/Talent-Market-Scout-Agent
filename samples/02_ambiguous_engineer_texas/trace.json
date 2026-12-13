@@ -1,83 +1,83 @@
 {
-  "thread_id": "353360cd-ddb2-42a1-87d7-3d38742a5023",
+  "thread_id": "be47238e-ab3f-42b7-9a42-59258fa5fac7",
   "node_trace": [
     {
       "node": "intake",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.827110+00:00",
+      "timestamp": "2026-12-13T16:09:27.384601+00:00",
       "count": 0
     },
     {
       "node": "clarify_request",
       "status": "interrupted",
-      "timestamp": "2026-12-13T14:25:39.827288+00:00",
+      "timestamp": "2026-12-13T16:09:27.384786+00:00",
       "count": 0
     },
     {
       "node": "clarify_request",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.829663+00:00",
+      "timestamp": "2026-12-13T16:09:27.386688+00:00",
       "count": 2
     },
     {
       "node": "plan_search",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.830159+00:00",
+      "timestamp": "2026-12-13T16:09:27.387012+00:00",
       "count": 3
     },
     {
       "node": "approve_plan",
       "status": "interrupted",
-      "timestamp": "2026-12-13T14:25:39.830356+00:00",
+      "timestamp": "2026-12-13T16:09:27.387176+00:00",
       "count": 0
     },
     {
       "node": "approve_plan",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.831748+00:00",
+      "timestamp": "2026-12-13T16:09:27.388421+00:00",
       "count": 100
     },
     {
       "node": "fetch_postings",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.833541+00:00",
+      "timestamp": "2026-12-13T16:09:27.389988+00:00",
       "count": 124
     },
     {
       "node": "dispatch_batches",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.835140+00:00",
+      "timestamp": "2026-12-13T16:09:27.390262+00:00",
       "count": 3
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.837995+00:00",
+      "timestamp": "2026-12-13T16:09:27.393962+00:00",
       "count": 48
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.839322+00:00",
+      "timestamp": "2026-12-13T16:09:27.395353+00:00",
       "count": 48
     },
     {
       "node": "analyze_batch",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.840074+00:00",
+      "timestamp": "2026-12-13T16:09:27.396131+00:00",
       "count": 28
     },
     {
       "node": "merge_analyses",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.840550+00:00",
+      "timestamp": "2026-12-13T16:09:27.396811+00:00",
       "count": 124
     },
     {
       "node": "write_brief",
       "status": "completed",
-      "timestamp": "2026-12-13T14:25:39.840795+00:00",
-      "count": 5
+      "timestamp": "2026-12-13T16:09:27.397097+00:00",
+      "count": 6
     }
   ],
   "search_history": [
@@ -128,6 +128,14 @@
     "disclosed": 93,
     "disclosure_pct": 75.0,
     "paid": 93,
+    "pay_required": 13,
+    "employer_count": 42,
+    "recent_employers": 29,
+    "title_counts": {
+      "Software Engineer": 42,
+      "Software Developer": 41,
+      "Application Engineer": 41
+    },
     "percentiles": {
       "p10": 68018.4,
       "p25": 78396.0,
@@ -140,6 +148,7 @@
   "evidence": [
     {
       "id": "demo-0",
+      "title": "Software Engineer",
       "employer": "Northstar Labs",
       "age_days": 0,
       "skills": [
@@ -156,6 +165,7 @@
     },
     {
       "id": "demo-1",
+      "title": "Software Developer",
       "employer": "Northstar Labs",
       "age_days": 7,
       "skills": [
@@ -171,6 +181,7 @@
     },
     {
       "id": "demo-2",
+      "title": "Application Engineer",
       "employer": "Northstar Labs",
       "age_days": 14,
       "skills": [
@@ -185,6 +196,7 @@
     },
     {
       "id": "demo-3",
+      "title": "Software Engineer",
       "employer": "Fieldwork Labs",
       "age_days": 21,
       "skills": [
@@ -198,6 +210,7 @@
     },
     {
       "id": "demo-4",
+      "title": "Software Developer",
       "employer": "Fieldwork Labs",
       "age_days": 28,
       "skills": [
@@ -211,6 +224,7 @@
     },
     {
       "id": "demo-5",
+      "title": "Application Engineer",
       "employer": "Fieldwork Labs",
       "age_days": 5,
       "skills": [
@@ -224,6 +238,7 @@
     },
     {
       "id": "demo-6",
+      "title": "Software Engineer",
       "employer": "Arcwell Labs",
       "age_days": 12,
       "skills": [
@@ -237,6 +252,7 @@
     },
     {
       "id": "demo-7",
+      "title": "Software Developer",
       "employer": "Arcwell Labs",
       "age_days": 19,
       "skills": [
@@ -251,6 +267,7 @@
     },
     {
       "id": "demo-8",
+      "title": "Application Engineer",
       "employer": "Arcwell Labs",
       "age_days": 26,
       "skills": [
@@ -266,6 +283,7 @@
     },
     {
       "id": "demo-9",
+      "title": "Software Engineer",
       "employer": "Meridian Labs",
       "age_days": 3,
       "skills": [
@@ -281,6 +299,7 @@
     },
     {
       "id": "demo-10",
+      "title": "Software Developer",
       "employer": "Meridian Labs",
       "age_days": 10,
       "skills": [
@@ -295,6 +314,7 @@
     },
     {
       "id": "demo-11",
+      "title": "Application Engineer",
       "employer": "Meridian Labs",
       "age_days": 17,
       "skills": [
@@ -308,6 +328,7 @@
     },
     {
       "id": "demo-12",
+      "title": "Software Engineer",
       "employer": "Harbour Labs",
       "age_days": 24,
       "skills": [
@@ -320,6 +341,7 @@
     },
     {
       "id": "demo-13",
+      "title": "Software Developer",
       "employer": "Harbour Labs",
       "age_days": 1,
       "skills": [
@@ -333,6 +355,7 @@
     },
     {
       "id": "demo-14",
+      "title": "Application Engineer",
       "employer": "Harbour Labs",
       "age_days": 8,
       "skills": [
@@ -347,6 +370,7 @@
     },
     {
       "id": "demo-15",
+      "title": "Software Engineer",
       "employer": "Alpine Labs",
       "age_days": 15,
       "skills": [
@@ -362,6 +386,7 @@
     },
     {
       "id": "demo-16",
+      "title": "Software Developer",
       "employer": "Alpine Labs",
       "age_days": 22,
       "skills": [
@@ -377,6 +402,7 @@
     },
     {
       "id": "demo-17",
+      "title": "Application Engineer",
       "employer": "Alpine Labs",
       "age_days": 29,
       "skills": [
@@ -391,6 +417,7 @@
     },
     {
       "id": "demo-18",
+      "title": "Software Engineer",
       "employer": "Linden Labs",
       "age_days": 6,
       "skills": [
@@ -405,6 +432,7 @@
     },
     {
       "id": "demo-19",
+      "title": "Software Developer",
       "employer": "Linden Labs",
       "age_days": 13,
       "skills": [
@@ -418,6 +446,7 @@
     },
     {
       "id": "demo-20",
+      "title": "Application Engineer",
       "employer": "Linden Labs",
       "age_days": 20,
       "skills": [
@@ -430,6 +459,7 @@
     },
     {
       "id": "demo-21",
+      "title": "Software Engineer",
       "employer": "Juniper Labs",
       "age_days": 27,
       "skills": [
@@ -443,6 +473,7 @@
     },
     {
       "id": "demo-22",
+      "title": "Software Developer",
       "employer": "Juniper Labs",
       "age_days": 4,
       "skills": [
@@ -458,6 +489,7 @@
     },
     {
       "id": "demo-23",
+      "title": "Application Engineer",
       "employer": "Juniper Labs",
       "age_days": 11,
       "skills": [
@@ -473,6 +505,7 @@
     },
     {
       "id": "demo-24",
+      "title": "Software Engineer",
       "employer": "Cedar Labs",
       "age_days": 18,
       "skills": [
@@ -488,6 +521,7 @@
     },
     {
       "id": "demo-25",
+      "title": "Software Developer",
       "employer": "Cedar Labs",
       "age_days": 25,
       "skills": [
@@ -502,6 +536,7 @@
     },
     {
       "id": "demo-26",
+      "title": "Application Engineer",
       "employer": "Cedar Labs",
       "age_days": 2,
       "skills": [
@@ -515,6 +550,7 @@
     },
     {
       "id": "demo-27",
+      "title": "Software Engineer",
       "employer": "Beacon Labs",
       "age_days": 9,
       "skills": [
@@ -528,6 +564,7 @@
     },
     {
       "id": "demo-28",
+      "title": "Software Developer",
       "employer": "Beacon Labs",
       "age_days": 16,
       "skills": [
@@ -540,6 +577,7 @@
     },
     {
       "id": "demo-29",
+      "title": "Application Engineer",
       "employer": "Beacon Labs",
       "age_days": 23,
       "skills": [
@@ -553,6 +591,7 @@
     },
     {
       "id": "demo-30",
+      "title": "Software Engineer",
       "employer": "Orchard Labs",
       "age_days": 0,
       "skills": [
@@ -567,6 +606,7 @@
     },
     {
       "id": "demo-31",
+      "title": "Software Developer",
       "employer": "Orchard Labs",
       "age_days": 7,
       "skills": [
@@ -582,6 +622,7 @@
     },
     {
       "id": "demo-32",
+      "title": "Application Engineer",
       "employer": "Orchard Labs",
       "age_days": 14,
       "skills": [
@@ -597,6 +638,7 @@
     },
     {
       "id": "demo-33",
+      "title": "Software Engineer",
       "employer": "Pine Labs",
       "age_days": 21,
       "skills": [
@@ -611,6 +653,7 @@
     },
     {
       "id": "demo-34",
+      "title": "Software Developer",
       "employer": "Pine Labs",
       "age_days": 28,
       "skills": [
@@ -624,6 +667,7 @@
     },
     {
       "id": "demo-35",
+      "title": "Application Engineer",
       "employer": "Pine Labs",
       "age_days": 5,
       "skills": [
@@ -636,6 +680,7 @@
     },
     {
       "id": "demo-36",
+      "title": "Software Engineer",
       "employer": "Everest Labs",
       "age_days": 12,
       "skills": [
@@ -649,6 +694,7 @@
     },
     {
       "id": "demo-37",
+      "title": "Software Developer",
       "employer": "Everest Labs",
       "age_days": 19,
       "skills": [
@@ -663,6 +709,7 @@
     },
     {
       "id": "demo-38",
+      "title": "Application Engineer",
       "employer": "Everest Labs",
       "age_days": 26,
       "skills": [
@@ -678,6 +725,7 @@
     },
     {
       "id": "demo-39",
+      "title": "Software Engineer",
       "employer": "Bluebird Labs",
       "age_days": 3,
       "skills": [
@@ -693,6 +741,7 @@
     },
     {
       "id": "demo-40",
+      "title": "Software Developer",
       "employer": "Bluebird Labs",
       "age_days": 10,
       "skills": [
@@ -707,6 +756,7 @@
     },
     {
       "id": "demo-41",
+      "title": "Application Engineer",
       "employer": "Bluebird Labs",
       "age_days": 17,
       "skills": [
@@ -721,6 +771,7 @@
     },
     {
       "id": "demo-42",
+      "title": "Software Engineer",
       "employer": "Cove Labs",
       "age_days": 24,
       "skills": [
@@ -734,6 +785,7 @@
     },
     {
       "id": "demo-43",
+      "title": "Software Developer",
       "employer": "Cove Labs",
       "age_days": 1,
       "skills": [
@@ -746,6 +798,7 @@
     },
     {
       "id": "demo-44",
+      "title": "Application Engineer",
       "employer": "Cove Labs",
       "age_days": 8,
       "skills": [
@@ -759,6 +812,7 @@
     },
     {
       "id": "demo-45",
+      "title": "Software Engineer",
       "employer": "Willow Labs",
       "age_days": 15,
       "skills": [
@@ -773,6 +827,7 @@
     },
     {
       "id": "demo-46",
+      "title": "Software Developer",
       "employer": "Willow Labs",
       "age_days": 22,
       "skills": [
@@ -788,6 +843,7 @@
     },
     {
       "id": "demo-47",
+      "title": "Application Engineer",
       "employer": "Willow Labs",
       "age_days": 29,
       "skills": [
@@ -803,6 +859,7 @@
     },
     {
       "id": "demo-48",
+      "title": "Software Engineer",
       "employer": "Northstar Works",
       "age_days": 6,
       "skills": [
@@ -817,6 +874,7 @@
     },
     {
       "id": "demo-49",
+      "title": "Software Developer",
       "employer": "Northstar Works",
       "age_days": 13,
       "skills": [
@@ -830,6 +888,7 @@
     },
     {
       "id": "demo-50",
+      "title": "Application Engineer",
       "employer": "Northstar Works",
       "age_days": 20,
       "skills": [
@@ -843,6 +902,7 @@
     },
     {
       "id": "demo-51",
+      "title": "Software Engineer",
       "employer": "Fieldwork Works",
       "age_days": 27,
       "skills": [
@@ -855,6 +915,7 @@
     },
     {
       "id": "demo-52",
+      "title": "Software Developer",
       "employer": "Fieldwork Works",
       "age_days": 4,
       "skills": [
@@ -868,6 +929,7 @@
     },
     {
       "id": "demo-53",
+      "title": "Application Engineer",
       "employer": "Fieldwork Works",
       "age_days": 11,
       "skills": [
@@ -882,6 +944,7 @@
     },
     {
       "id": "demo-54",
+      "title": "Software Engineer",
       "employer": "Arcwell Works",
       "age_days": 18,
       "skills": [
@@ -898,6 +961,7 @@
     },
     {
       "id": "demo-55",
+      "title": "Software Developer",
       "employer": "Arcwell Works",
       "age_days": 25,
       "skills": [
@@ -913,6 +977,7 @@
     },
     {
       "id": "demo-56",
+      "title": "Application Engineer",
       "employer": "Arcwell Works",
       "age_days": 2,
       "skills": [
@@ -927,6 +992,7 @@
     },
     {
       "id": "demo-57",
+      "title": "Software Engineer",
       "employer": "Meridian Works",
       "age_days": 9,
       "skills": [
@@ -940,6 +1006,7 @@
     },
     {
       "id": "demo-58",
+      "title": "Software Developer",
       "employer": "Meridian Works",
       "age_days": 16,
       "skills": [
@@ -952,6 +1019,7 @@
     },
     {
       "id": "demo-59",
+      "title": "Application Engineer",
       "employer": "Meridian Works",
       "age_days": 23,
       "skills": [
@@ -965,6 +1033,7 @@
     },
     {
       "id": "demo-60",
+      "title": "Software Engineer",
       "employer": "Harbour Works",
       "age_days": 0,
       "skills": [
@@ -979,6 +1048,7 @@
     },
     {
       "id": "demo-61",
+      "title": "Software Developer",
       "employer": "Harbour Works",
       "age_days": 7,
       "skills": [
@@ -994,6 +1064,7 @@
     },
     {
       "id": "demo-62",
+      "title": "Application Engineer",
       "employer": "Harbour Works",
       "age_days": 14,
       "skills": [
@@ -1009,6 +1080,7 @@
     },
     {
       "id": "demo-63",
+      "title": "Software Engineer",
       "employer": "Alpine Works",
       "age_days": 21,
       "skills": [
@@ -1024,6 +1096,7 @@
     },
     {
       "id": "demo-64",
+      "title": "Software Developer",
       "employer": "Alpine Works",
       "age_days": 28,
       "skills": [
@@ -1038,6 +1111,7 @@
     },
     {
       "id": "demo-65",
+      "title": "Application Engineer",
       "employer": "Alpine Works",
       "age_days": 5,
       "skills": [
@@ -1051,6 +1125,7 @@
     },
     {
       "id": "demo-66",
+      "title": "Software Engineer",
       "employer": "Linden Works",
       "age_days": 12,
       "skills": [
@@ -1063,6 +1138,7 @@
     },
     {
       "id": "demo-67",
+      "title": "Software Developer",
       "employer": "Linden Works",
       "age_days": 19,
       "skills": [
@@ -1075,6 +1151,7 @@
     },
     {
       "id": "demo-68",
+      "title": "Application Engineer",
       "employer": "Linden Works",
       "age_days": 26,
       "skills": [
@@ -1089,6 +1166,7 @@
     },
     {
       "id": "demo-69",
+      "title": "Software Engineer",
       "employer": "Juniper Works",
       "age_days": 3,
       "skills": [
@@ -1104,6 +1182,7 @@
     },
     {
       "id": "demo-70",
+      "title": "Software Developer",
       "employer": "Juniper Works",
       "age_days": 10,
       "skills": [
@@ -1119,6 +1198,7 @@
     },
     {
       "id": "demo-71",
+      "title": "Application Engineer",
       "employer": "Juniper Works",
       "age_days": 17,
       "skills": [
@@ -1133,6 +1213,7 @@
     },
     {
       "id": "demo-72",
+      "title": "Software Engineer",
       "employer": "Cedar Works",
       "age_days": 24,
       "skills": [
@@ -1147,6 +1228,7 @@
     },
     {
       "id": "demo-73",
+      "title": "Software Developer",
       "employer": "Cedar Works",
       "age_days": 1,
       "skills": [
@@ -1160,6 +1242,7 @@
     },
     {
       "id": "demo-74",
+      "title": "Application Engineer",
       "employer": "Cedar Works",
       "age_days": 8,
       "skills": [
@@ -1172,6 +1255,7 @@
     },
     {
       "id": "demo-75",
+      "title": "Software Engineer",
       "employer": "Beacon Works",
       "age_days": 15,
       "skills": [
@@ -1185,6 +1269,7 @@
     },
     {
       "id": "demo-76",
+      "title": "Software Developer",
       "employer": "Beacon Works",
       "age_days": 22,
       "skills": [
@@ -1199,6 +1284,7 @@
     },
     {
       "id": "demo-77",
+      "title": "Application Engineer",
       "employer": "Beacon Works",
       "age_days": 29,
       "skills": [
@@ -1215,6 +1301,7 @@
     },
     {
       "id": "demo-78",
+      "title": "Software Engineer",
       "employer": "Orchard Works",
       "age_days": 6,
       "skills": [
@@ -1230,6 +1317,7 @@
     },
     {
       "id": "demo-79",
+      "title": "Software Developer",
       "employer": "Orchard Works",
       "age_days": 13,
       "skills": [
@@ -1244,6 +1332,7 @@
     },
     {
       "id": "demo-80",
+      "title": "Application Engineer",
       "employer": "Orchard Works",
       "age_days": 20,
       "skills": [
@@ -1257,6 +1346,7 @@
     },
     {
       "id": "demo-81",
+      "title": "Software Engineer",
       "employer": "Pine Works",
       "age_days": 27,
       "skills": [
@@ -1270,6 +1360,7 @@
     },
     {
       "id": "demo-82",
+      "title": "Software Developer",
       "employer": "Pine Works",
       "age_days": 4,
       "skills": [
@@ -1283,6 +1374,7 @@
     },
     {
       "id": "demo-83",
+      "title": "Application Engineer",
       "employer": "Pine Works",
       "age_days": 11,
       "skills": [
@@ -1297,6 +1389,7 @@
     },
     {
       "id": "demo-84",
+      "title": "Software Engineer",
       "employer": "Everest Works",
       "age_days": 18,
       "skills": [
@@ -1311,6 +1404,7 @@
     },
     {
       "id": "demo-85",
+      "title": "Software Developer",
       "employer": "Everest Works",
       "age_days": 25,
       "skills": [
@@ -1326,6 +1420,7 @@
     },
     {
       "id": "demo-86",
+      "title": "Application Engineer",
       "employer": "Everest Works",
       "age_days": 2,
       "skills": [
@@ -1341,6 +1436,7 @@
     },
     {
       "id": "demo-87",
+      "title": "Software Engineer",
       "employer": "Bluebird Works",
       "age_days": 9,
       "skills": [
@@ -1355,6 +1451,7 @@
     },
     {
       "id": "demo-88",
+      "title": "Software Developer",
       "employer": "Bluebird Works",
       "age_days": 16,
       "skills": [
@@ -1368,6 +1465,7 @@
     },
     {
       "id": "demo-89",
+      "title": "Application Engineer",
       "employer": "Bluebird Works",
       "age_days": 23,
       "skills": [
@@ -1380,6 +1478,7 @@
     },
     {
       "id": "demo-90",
+      "title": "Software Engineer",
       "employer": "Cove Works",
       "age_days": 0,
       "skills": [
@@ -1393,6 +1492,7 @@
     },
     {
       "id": "demo-91",
+      "title": "Software Developer",
       "employer": "Cove Works",
       "age_days": 7,
       "skills": [
@@ -1407,6 +1507,7 @@
     },
     {
       "id": "demo-92",
+      "title": "Application Engineer",
       "employer": "Cove Works",
       "age_days": 14,
       "skills": [
@@ -1422,6 +1523,7 @@
     },
     {
       "id": "demo-93",
+      "title": "Software Engineer",
       "employer": "Willow Works",
       "age_days": 21,
       "skills": [
@@ -1437,6 +1539,7 @@
     },
     {
       "id": "demo-94",
+      "title": "Software Developer",
       "employer": "Willow Works",
       "age_days": 28,
       "skills": [
@@ -1451,6 +1554,7 @@
     },
     {
       "id": "demo-95",
+      "title": "Application Engineer",
       "employer": "Willow Works",
       "age_days": 5,
       "skills": [
@@ -1465,6 +1569,7 @@
     },
     {
       "id": "demo-96",
+      "title": "Software Engineer",
       "employer": "Northstar Partners",
       "age_days": 12,
       "skills": [
@@ -1478,6 +1583,7 @@
     },
     {
       "id": "demo-97",
+      "title": "Software Developer",
       "employer": "Northstar Partners",
       "age_days": 19,
       "skills": [
@@ -1490,6 +1596,7 @@
     },
     {
       "id": "demo-98",
+      "title": "Application Engineer",
       "employer": "Northstar Partners",
       "age_days": 26,
       "skills": [
@@ -1503,6 +1610,7 @@
     },
     {
       "id": "demo-99",
+      "title": "Software Engineer",
       "employer": "Fieldwork Partners",
       "age_days": 3,
       "skills": [
@@ -1518,6 +1626,7 @@
     },
     {
       "id": "demo-100",
+      "title": "Software Developer",
       "employer": "Fieldwork Partners",
       "age_days": 10,
       "skills": [
@@ -1534,6 +1643,7 @@
     },
     {
       "id": "demo-101",
+      "title": "Application Engineer",
       "employer": "Fieldwork Partners",
       "age_days": 17,
       "skills": [
@@ -1549,6 +1659,7 @@
     },
     {
       "id": "demo-102",
+      "title": "Software Engineer",
       "employer": "Arcwell Partners",
       "age_days": 24,
       "skills": [
@@ -1563,6 +1674,7 @@
     },
     {
       "id": "demo-103",
+      "title": "Software Developer",
       "employer": "Arcwell Partners",
       "age_days": 1,
       "skills": [
@@ -1576,6 +1688,7 @@
     },
     {
       "id": "demo-104",
+      "title": "Application Engineer",
       "employer": "Arcwell Partners",
       "age_days": 8,
       "skills": [
@@ -1589,6 +1702,7 @@
     },
     {
       "id": "demo-105",
+      "title": "Software Engineer",
       "employer": "Meridian Partners",
       "age_days": 15,
       "skills": [
@@ -1602,6 +1716,7 @@
     },
     {
       "id": "demo-106",
+      "title": "Software Developer",
       "employer": "Meridian Partners",
       "age_days": 22,
       "skills": [
@@ -1615,6 +1730,7 @@
     },
     {
       "id": "demo-107",
+      "title": "Application Engineer",
       "employer": "Meridian Partners",
       "age_days": 29,
       "skills": [
@@ -1629,6 +1745,7 @@
     },
     {
       "id": "demo-108",
+      "title": "Software Engineer",
       "employer": "Harbour Partners",
       "age_days": 6,
       "skills": [
@@ -1644,6 +1761,7 @@
     },
     {
       "id": "demo-109",
+      "title": "Software Developer",
       "employer": "Harbour Partners",
       "age_days": 13,
       "skills": [
@@ -1659,6 +1777,7 @@
     },
     {
       "id": "demo-110",
+      "title": "Application Engineer",
       "employer": "Harbour Partners",
       "age_days": 20,
       "skills": [
@@ -1673,6 +1792,7 @@
     },
     {
       "id": "demo-111",
+      "title": "Software Engineer",
       "employer": "Alpine Partners",
       "age_days": 27,
       "skills": [
@@ -1686,6 +1806,7 @@
     },
     {
       "id": "demo-112",
+      "title": "Software Developer",
       "employer": "Alpine Partners",
       "age_days": 4,
       "skills": [
@@ -1698,6 +1819,7 @@
     },
     {
       "id": "demo-113",
+      "title": "Application Engineer",
       "employer": "Alpine Partners",
       "age_days": 11,
       "skills": [
@@ -1711,6 +1833,7 @@
     },
     {
       "id": "demo-114",
+      "title": "Software Engineer",
       "employer": "Linden Partners",
       "age_days": 18,
       "skills": [
@@ -1725,6 +1848,7 @@
     },
     {
       "id": "demo-115",
+      "title": "Software Developer",
       "employer": "Linden Partners",
       "age_days": 25,
       "skills": [
@@ -1740,6 +1864,7 @@
     },
     {
       "id": "demo-116",
+      "title": "Application Engineer",
       "employer": "Linden Partners",
       "age_days": 2,
       "skills": [
@@ -1755,6 +1880,7 @@
     },
     {
       "id": "demo-117",
+      "title": "Software Engineer",
       "employer": "Juniper Partners",
       "age_days": 9,
       "skills": [
@@ -1769,6 +1895,7 @@
     },
     {
       "id": "demo-118",
+      "title": "Software Developer",
       "employer": "Juniper Partners",
       "age_days": 16,
       "skills": [
@@ -1783,6 +1910,7 @@
     },
     {
       "id": "demo-119",
+      "title": "Application Engineer",
       "employer": "Juniper Partners",
       "age_days": 23,
       "skills": [
@@ -1796,6 +1924,7 @@
     },
     {
       "id": "demo-120",
+      "title": "Software Engineer",
       "employer": "Cedar Partners",
       "age_days": 0,
       "skills": [
@@ -1808,6 +1937,7 @@
     },
     {
       "id": "demo-121",
+      "title": "Software Developer",
       "employer": "Cedar Partners",
       "age_days": 7,
       "skills": [
@@ -1821,6 +1951,7 @@
     },
     {
       "id": "demo-122",
+      "title": "Application Engineer",
       "employer": "Cedar Partners",
       "age_days": 14,
       "skills": [
@@ -1836,6 +1967,7 @@
     },
     {
       "id": "demo-123",
+      "title": "Software Engineer",
       "employer": "Beacon Partners",
       "age_days": 21,
       "skills": [

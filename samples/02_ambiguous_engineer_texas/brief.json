@@ -25,6 +25,11 @@
       "finding": "85 of 124 ads mention JavaScript.",
       "confidence": "High",
       "posting_count": 85
+    },
+    {
+      "finding": "“Software Engineer” was a top planned title, matching 42 of 124 ads.",
+      "confidence": "Medium",
+      "posting_count": 42
     }
   ],
   "recommendations": {
@@ -40,7 +45,7 @@
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "34 of 124 ads opened this week. Lead with clear pay and the most requested skills."
+    "reason": "34 of 124 dated ads were posted within seven days across 29 named employers. The mix of posting dates and employers gives no clear signal of unusually high or low competition."
   },
   "run_notes": [
     "Synthetic offline demo. These are illustrative figures.",
@@ -48,6 +53,7 @@
     "Which city in Texas, or the whole region? → Austin, Texas",
     "129 raw, 124 unique relevant, 124 analysed in 3 batches.",
     "Pay disclosed by 93/124 (75.00%). 93 comparable. Annual factors: 2,080 hours, 260 days, 52 weeks or 12 months.",
+    "Each ad counts once toward the longest matching title phrase. Ties follow plan order.",
     "0 search expansions. Outlook reflects posting activity only. Candidate supply is unobserved.",
     "Round 1 with Software Engineer, Software Developer, Application Engineer in Austin, Texas, 20 km, 30 days."
   ]

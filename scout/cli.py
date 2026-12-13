@@ -18,7 +18,27 @@ def save(folder, request, result, trace):
             json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
         )
 
-    sources = {p.id: p.url for p in s["deduped_postings"]}
+    sources = {p.id: p for p in s["deduped_postings"]}
+
+    def evidence(row):
+        source = sources[row.id]
+        value = dict(**row.model_dump(), url=source.url)
+        if request.mode == "demo":
+            return value
+        value["location"] = source.location
+        if row.disclosed:
+            if source.salary_predicted or (source.low is None and source.high is None):
+                value["pay_source"] = "ad_text"
+            else:
+                value["pay_source"] = "provider_fields"
+                value["original_pay"] = dict(
+                    low=source.low,
+                    high=source.high,
+                    period=source.period,
+                    currency=source.currency,
+                )
+        return value
+
     dump("request", request.model_dump())
     dump("brief", s["brief"].model_dump())
     dump(
@@ -28,11 +48,7 @@ def save(folder, request, result, trace):
             node_trace=trace,
             search_history=s["search_history"],
             metrics=s["merged_analysis"].model_dump(),
-            evidence=[
-                dict(**r.model_dump(), url=sources[r.id])
-                for b in s["batch_analyses"]
-                for r in b.records
-            ],
+            evidence=[evidence(r) for b in s["batch_analyses"] for r in b.records],
             assumptions=s["assumptions"],
             api_warnings=s["api_warnings"],
         ),

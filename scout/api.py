@@ -86,9 +86,13 @@ def update(user_id: str, data: Preferences):
 
 
 @app.get("/api/samples")
-def samples():
+def samples(include_live: bool = False):
     output = []
-    for folder in sorted((ROOT / "samples").glob("0*")):
+    directory = ROOT / "samples"
+    folders = sorted(directory.glob("0*"))
+    if include_live:
+        folders.extend(sorted(directory.glob("live_*")))
+    for folder in folders:
 
         def load(name, folder=folder):
             return json.loads((folder / f"{name}.json").read_text(encoding="utf8"))
